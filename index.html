@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arka Naskar</title>
+<meta name="description" content="Arka Naskar. Generalist in London. Founder, growth, PR and AI tools. I go get the yes.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6c90e;--ink:#111;--red:#d62828;--paper:#fff8dc}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(44px,6.5vw,96px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:"Archivo Black",sans-serif;font-weight:400;line-height:.95;margin:0;text-transform:uppercase;letter-spacing:-.01em}
+h1{font-size:clamp(54px,10vw,128px)}
+h1 em{font-style:normal;color:var(--red)}
+h2{font-size:clamp(36px,6vw,72px);margin-bottom:32px}
+h2 em{font-style:normal;color:var(--red)}
+h3{font-size:clamp(22px,2.6vw,30px);line-height:1.05}
+p{margin:0}
+.kick{font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:14px;margin-bottom:18px}
+.dark{background:var(--ink);color:var(--bg)}
+figure{margin:0;border:5px solid var(--ink);box-shadow:10px 10px 0 var(--red);background:var(--ink)}
+figure img{display:block;width:100%;height:100%;object-fit:cover}
+.btn{display:inline-flex;align-items:center;min-height:58px;padding:0 28px;background:var(--red);color:#fff;font-weight:800;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
+.btn:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.btn.ghost{background:transparent;color:var(--ink)}
+.dark .btn{border-color:var(--bg);box-shadow:6px 6px 0 var(--bg)}
+.dark .btn.ghost{color:var(--bg)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero .lede{font-size:clamp(20px,2.2vw,26px);font-weight:600;max-width:32ch;margin:26px 0 14px}
+.hero .skills{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:15px;margin-bottom:32px}
+.hero .skills mark{background:var(--ink);color:var(--bg);padding:2px 8px;line-height:1.9;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ctas{display:flex;flex-wrap:wrap;gap:16px}
+.hero figure{aspect-ratio:3/4;transform:rotate(2.5deg);max-height:76vh;width:min(100%,420px);justify-self:center}
+
+/* ticker */
+.ticker{background:var(--red);color:#fff;border-block:5px solid var(--ink);overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-block;padding:16px 0;font-family:"Archivo Black",sans-serif;font-size:clamp(18px,2.2vw,26px);text-transform:uppercase;animation:run 30s linear infinite}
+.ticker span{margin:0 22px}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.nums div{padding:6px 18px 6px 0;border-left:5px solid var(--red);padding-left:18px}
+.nums b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(44px,6vw,76px);line-height:1;color:var(--bg)}
+.nums span{display:block;margin-top:10px;font-size:16px;opacity:.85;max-width:22ch}
+
+/* receipts */
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(30px,4vw,52px) 0;border-top:5px solid var(--ink)}
+.tag{display:inline-block;background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;margin-bottom:14px}
+.case h3{margin-bottom:18px}
+.steps{display:grid;gap:12px}
+.steps p{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;font-weight:600}
+.steps p i{font-style:normal;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.08em;padding-top:4px}
+.steps p.win{color:var(--red);font-weight:800}
+.pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pics figure{aspect-ratio:3/4}
+.pics figure:nth-child(odd){transform:rotate(-1.5deg)}
+.pics figure:nth-child(even){transform:rotate(1.5deg)}
+.card{background:var(--paper);border:5px solid var(--ink);box-shadow:10px 10px 0 var(--red);padding:clamp(22px,3vw,34px);transform:rotate(-1.5deg)}
+.card b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(52px,7.5vw,96px);line-height:1}
+.card span{display:block;font-weight:800;margin-top:8px;text-transform:uppercase;letter-spacing:.04em}
+.card .was{font-weight:600;text-decoration:line-through;opacity:.55;margin-top:16px}
+.stamp{display:inline-block;border:5px solid var(--red);color:var(--red);padding:10px 18px;transform:rotate(-6deg);font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:clamp(18px,2vw,22px);line-height:1.1;margin-top:18px}
+.also{border-top:5px solid var(--ink);padding-top:20px;font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.04em}
+
+/* bring */
+.bring{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;background:var(--bg);border:3px solid var(--bg)}
+.bring div{background:var(--ink);padding:clamp(24px,3vw,34px)}
+.bring b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(22px,2.5vw,29px);line-height:1.05}
+.bring span{display:block;margin-top:12px;font-size:16px;opacity:.85}
+
+/* writing */
+.lede2{font-size:clamp(20px,2.2vw,24px);font-weight:600;max-width:44ch;margin:0 0 32px}
+.papers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.paper{color:inherit;text-decoration:none;display:block}
+.paper figure{aspect-ratio:706/1100;margin-bottom:22px;transition:transform .15s}
+.paper:nth-child(1) figure{transform:rotate(-1.5deg)}
+.paper:nth-child(2) figure{transform:rotate(1.5deg)}
+.paper:hover figure{transform:rotate(0) scale(1.01)}
+.paper b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(20px,2.2vw,26px);line-height:1.15}
+
+/* more */
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.mini{background:var(--paper);border:5px solid var(--ink);box-shadow:8px 8px 0 var(--red);padding:22px}
+.mini figure{box-shadow:none;border-width:3px;aspect-ratio:16/9;margin-bottom:16px}
+.mini b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;line-height:1.1;margin-bottom:8px}
+.mini p{font-size:16px}
+.case figure.deck{aspect-ratio:1100/618;transform:rotate(-1deg)}
+.case + .more{margin-top:clamp(28px,4vw,48px)}
+
+/* taiwan + london */
+.tw{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,4vw,48px);align-items:center}
+.dark figure{border-color:var(--bg)}
+.tw .ntu{aspect-ratio:3/4;transform:rotate(-1.5deg)}
+.notes figure{transform:rotate(1deg)}
+.quote{font-family:"Archivo Black",sans-serif;font-size:clamp(20px,2.4vw,28px);line-height:1.2;margin-top:26px;max-width:30ch}
+.food{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,56px);align-items:end}
+.food figure{aspect-ratio:3/4;transform:rotate(1deg)}
+.food .w2{grid-column:span 2;aspect-ratio:auto;height:100%;transform:rotate(-1deg)}
+.cap{margin-top:20px;font-weight:600;max-width:60ch}
+.food .cap{grid-column:1/-1;margin-top:8px}
+.life{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:720px}
+.life figure{aspect-ratio:3/4}
+.life figure:nth-child(odd){transform:rotate(-1deg)}
+.life figure:nth-child(even){transform:rotate(1deg)}
+
+/* end */
+.end h2{font-size:clamp(44px,8vw,110px);max-width:12ch}
+.end p{font-size:clamp(18px,2vw,22px);margin:24px 0 34px;max-width:44ch;opacity:.9}
+.small{margin-top:44px;font-size:15px;opacity:.7}
+
+@media(max-width:820px){
+  .hero,.case,.papers,.tw{grid-template-columns:minmax(0,1fr)}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}
+  .bring,.more{grid-template-columns:minmax(0,1fr)}
+  .steps p{grid-template-columns:minmax(0,1fr);gap:2px}
+  .food .w2{grid-column:1/-1;aspect-ratio:16/8;height:auto}
+}
+@media(prefers-reduced-motion:reduce){figure,.card,.stamp{transform:none!important}.btn{transition:none}.ticker div{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <p class="kick">Arka Naskar &middot; London &middot; Generalist</p>
+    <h1>I go get <em>the yes.</em></h1>
+    <p class="lede">Give me the hardest problem on your board. I'll walk in, learn what it takes and keep going until it moves.</p>
+    <p class="skills"><mark>Growth. PR. Advertising. Events. AI tools.</mark> Whatever the problem needs.</p>
+    <div class="ctas">
+      <a class="btn" href="#talk">Let's work together</a>
+      <a class="btn ghost" href="#work">See the receipts</a>
+    </div>
+  </div>
+  <figure><img src="sign.jpg" alt="Arka holding a Buntii sign reading What would you save? on a university campus"></figure>
+</div></header>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>50 doors knocked</span>&bull;<span>7 pilots signed</span>&bull;<span>Sales ramp cut to 6 weeks</span>&bull;<span>100% Marketing Engineering</span>&bull;<span>Front page byline</span>&bull;<span>Built my own learning agent</span>&bull;<span>Fried rice every day</span>&bull;
+  <span>50 doors knocked</span>&bull;<span>7 pilots signed</span>&bull;<span>Sales ramp cut to 6 weeks</span>&bull;<span>100% Marketing Engineering</span>&bull;<span>Front page byline</span>&bull;<span>Built my own learning agent</span>&bull;<span>Fried rice every day</span>&bull;
+</div></div>
+
+<section class="band dark"><div class="wrap">
+  <div class="nums">
+    <div><b>50</b><span>food stores walked into, on foot</span></div>
+    <div><b>7</b><span>signed up for a pilot</span></div>
+    <div><b>6 wks</b><span>sales ramp, down from 7 to 12</span></div>
+    <div><b>100%</b><span>Profound Marketing Engineering certification</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+  <h2>The <em>receipts</em></h2>
+
+  <article class="case">
+    <div class="pics">
+      <figure><img src="reduced.jpg" alt="Arka crouched by a reduced to clear shelf in a supermarket" loading="lazy"></figure>
+      <figure><img src="shelves.jpg" alt="Arka with a basket facing a wall of chocolate on supermarket shelves" loading="lazy"></figure>
+      <figure><img src="canal.jpg" alt="Arka by a canal going through the Buntii business model on his phone" loading="lazy"></figure>
+    </div>
+    <div>
+      <span class="tag">Founder &middot; Buntii</span>
+      <h3>I watched good food get binned. So I started a company.</h3>
+      <div class="steps">
+        <p><i>Saw</i>Working part time at Sainsbury's, I watched food go in the bin every night.</p>
+        <p><i>Did</i>Built an AI back office for small food stores. Walked into 50 of them across London.</p>
+        <p class="win"><i>Got</i>7 pilots. From nothing. On foot.</p>
+        <p><i>Learned</i>Square and the big till companies moved into inventory. I'm closing it and taking every lesson with me.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="card">
+      <b>6 weeks</b>
+      <span>to get a new sales hire up to speed</span>
+      <p class="was">7 to 12 weeks before</p>
+    </div>
+    <div>
+      <span class="tag">Sales enablement</span>
+      <h3>I turned sales training into a game.</h3>
+      <div class="steps">
+        <p><i>Problem</i>New sales hires took 7 to 12 weeks to ramp.</p>
+        <p><i>Did</i>Built a training game in Claude myself. No engineers. No budget.</p>
+        <p class="win"><i>Got</i>Ramp time down to 6 weeks. Promoted to founder's associate within a month.</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="case">
+    <div class="card">
+      <b>100%</b>
+      <span>Marketing Engineering, Profound</span>
+      <p class="stamp">Excellent on<br>every criterion</p>
+    </div>
+    <div>
+      <span class="tag">Certification &middot; Profound</span>
+      <h3>I turned a 2 step chore into a 14 step machine.</h3>
+      <div class="steps">
+        <p><i>Problem</i>Founder call prep looked like "research the founder and the company". The real job was 14 steps nobody had written down, and nothing got saved.</p>
+        <p><i>Did</i>Mapped every step, split the rules from the judgment calls, and designed an agent that sources every number and remembers every call.</p>
+        <p class="win"><i>Got</i>Passed with 100%.</p>
+      </div>
+    </div>
+  </article>
+
+  <p class="also">Also: country lead UK at 8X, an EF backed startup.</p>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+  <h2>Want me on your team <em>or to collaborate?</em></h2>
+  <p class="lede2">Here's what I bring.</p>
+  <div class="bring">
+    <div><b>I go get your customers by hand.</b><span>I'll knock on every door. 50 visits turned into 7 pilots.</span></div>
+    <div><b>I get you found in AI search.</b><span>Profound certified: Marketing Engineering 100%, answer engine optimisation 87%. So you show up when people ask LLMs.</span></div>
+    <div><b>I make people care.</b><span>Degree in journalism and mass communication, specialised in PR, advertising and events. Stories, pitches and campaigns that sound human.</span></div>
+    <div><b>I build what's missing.</b><span>Training games, agents, my own learning agent. I don't wait on engineers.</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="writing"><div class="wrap">
+  <h2>I <em>write</em></h2>
+  <p class="lede2">Stories I wrote for The Times of Bennett, my university paper. The Bengal fish piece ran as the front page lead.</p>
+  <div class="papers">
+    <a class="paper" href="paper-front.jpg" target="_blank" rel="noopener">
+      <figure><img src="paper-front.jpg" alt="Front page of The Times of Bennett, 3 December 2021, with the lead story Pandemic spikes business, taste and price of fish in Bengal by Arka Naskar" loading="lazy"></figure>
+      <span class="tag">My story &middot; Front page lead &middot; Dec 2021</span>
+      <b>Pandemic spikes business, taste and price of fish in Bengal</b>
+    </a>
+    <a class="paper" href="paper-bose.jpg" target="_blank" rel="noopener">
+      <figure><img src="paper-bose.jpg" alt="Page 9 of The Times of Bennett, 28 January 2022, a photo feature called All things Bose by Arka Naskar" loading="lazy"></figure>
+      <span class="tag">My photo feature &middot; Jan 2022</span>
+      <b>All things Bose: inside Netaji's forgotten ancestral home</b>
+    </a>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>More I've <em>worked on</em></h2>
+  <article class="case">
+    <figure class="deck"><img src="crisis.jpg" alt="Title slide reading Crisis negotiation: current strategies and issues in high risk conflict resolution, presented by Ignas Kamarauskas, Arka Naskar and Hidde Ceelen" loading="lazy"></figure>
+    <div>
+      <span class="tag">Team of 3 &middot; 2024</span>
+      <h3>How you talk someone down when lives are on the line.</h3>
+      <div class="steps">
+        <p><i>Topic</i>Crisis negotiation: current strategies and issues in high risk conflict resolution.</p>
+        <p><i>Did</i>Broke down the FBI's Behavioral Change Stairway Model: active listening, empathy, rapport, influence, then behavior change.</p>
+        <p class="win"><i>Then</i>Ran live role plays of family, workplace and suicide crises, so the room practised it instead of just hearing it.</p>
+      </div>
+    </div>
+  </article>
+  <div class="more">
+    <div class="mini">
+      <span class="tag">Group project &middot; 2024</span>
+      <b>Influence: the science of persuasion</b>
+      <p>Cialdini's seven principles of persuasion, tested on two real campaigns: Pepsi's $20 million Refresh Project and Apple's product launches.</p>
+    </div>
+    <div class="mini">
+      <span class="tag">Business idea &middot; 2024</span>
+      <b>UrbanScape</b>
+      <p>A modular furniture brand for small city flats I wanted to start. In 2024 I ran its market research through prompt engineering.</p>
+    </div>
+    <div class="mini">
+      <figure><img src="blackberry.jpg" alt="Title slide reading Blackberry, Failure to adapt, Team 10" loading="lazy"></figure>
+      <span class="tag">Team of 4</span>
+      <b>Blackberry: failure to adapt</b>
+      <p>A case study on how a market leader lost by not changing fast enough.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>I never <em>stop learning</em></h2>
+  <p class="lede2">I built my own learning agent. It keeps me on track with everything I'm learning and what I'm working on.</p>
+  <a class="btn" href="https://claude.ai/artifact/GdJKXg2GX7ruekiYpi4RXw" target="_blank" rel="noopener">See my learning agent</a>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+  <h2>Taiwan</h2>
+  <div class="tw">
+    <figure class="ntu"><img src="ntu.jpg" alt="Arka making peace signs in front of Building 2, College of Management, National Taiwan University" loading="lazy"></figure>
+    <div class="notes">
+      <figure><img src="notes.jpg" alt="Two Polaroids of Arka with his class and handwritten thank you notes from students" loading="lazy"></figure>
+      <p class="quote">I taught English to a class of kids while I was there. They wrote me these on my last day. Nothing motivates me more.</p>
+    </div>
+  </div>
+  <div class="food">
+    <figure><img src="lurou.jpg" alt="A bowl of lu rou fan, braised pork over rice" loading="lazy"></figure>
+    <figure class="w2"><img src="katsu.jpg" alt="A sizzling plate of katsu chicken with egg, rice and soup" loading="lazy"></figure>
+    <p class="cap">Exchange at National Taiwan University. Learned Chinese. Lu rou fan is the meal I miss most. Fried rice is the one I have every day.</p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>London, now</h2>
+  <div class="life">
+    <figure><img src="cofounder.jpg" alt="Arka with two people at a founder event in a London cafe" loading="lazy"></figure>
+    <figure><img src="cafe.jpg" alt="Arka and a friend at a cafe for tech builders" loading="lazy"></figure>
+  </div>
+  <p class="cap">Meeting people who build. Degree in journalism and mass communication, specialised in PR, advertising and events. Master's at Queen Mary.</p>
+</div></section>
+
+<footer class="band dark end" id="talk"><div class="wrap">
+  <h2>Give me <em>the hard part.</em></h2>
+  <p>Want me on your team, or want to build something together? Let's talk.</p>
+  <div class="ctas">
+    <a class="btn" href="#">Email me</a>
+    <a class="btn ghost" href="#">LinkedIn</a>
+  </div>
+  <p class="small">Arka Naskar. Pronounced "Aurko".</p>
+</div></footer>
+
+</body>
+</html>
