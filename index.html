@@ -7,6 +7,14 @@
 <meta name="description" content="Arka Naskar. Generalist in London. Humble with you, delusional with myself. Growth, PR, events and AI tools. Down 26 kg in 4 months.">
 <meta property="og:title" content="Arka Naskar">
 <meta property="og:description" content="Humble with you. Delusional with myself. Generalist in London who goes and gets the yes.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arkanaskar.github.io/">
+<meta property="og:image" content="https://arkanaskar.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ARKA spelled out in fried rice with a Santa hat on a dark background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://arkanaskar.github.io/og.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f6c90e;--ink:#111;--red:#d62828;--paper:#fff8dc;--green:#2f9e44}
@@ -394,10 +402,10 @@ figure img{display:block;width:100%;height:100%;object-fit:cover}
     cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
     var off = document.createElement('canvas'), o = off.getContext('2d');
     off.width = W; off.height = H;
-    var fs = Math.min(W*0.3, H*0.62);
+    var fs = Math.min(W*0.3, H*0.55);
     o.fillStyle = '#000'; o.textAlign = 'center'; o.textBaseline = 'middle';
     o.font = '900 ' + fs + 'px "Archivo Black", Impact, Arial Black, sans-serif';
-    o.fillText('ARKA', W/2, H*0.46);
+    o.fillText('ARKA', W/2, H*0.54);
     var data = o.getImageData(0,0,W,H).data, step = W < 600 ? 4 : 5, pts = [];
     for (var y=0; y<H; y+=step) for (var x=0; x<W; x+=step){
       if (data[(y*W+x)*4+3] > 128) pts.push([x + (Math.random()-.5)*step, y + (Math.random()-.5)*step]);
@@ -409,7 +417,7 @@ figure img{display:block;width:100%;height:100%;object-fit:cover}
     }
     /* santa hat sits on the first A */
     var tw = o.measureText('ARKA').width, aw = o.measureText('A').width;
-    var hs = fs*.42, hx = W/2 - tw/2 + aw*.5, hy = H*.46 - fs*.37;
+    var hs = fs*.42, hx = W/2 - tw/2 + aw*.5, hy = H*.54 - fs*.37;
     hat = hat ? Object.assign(hat, {tx:hx, ty:hy, s:hs}) : {x:hx, y:-hs*2, vx:0, vy:0, a:0, tx:hx, ty:hy, s:hs};
     /* snow */
     snow = [];
