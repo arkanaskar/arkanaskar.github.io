@@ -732,8 +732,9 @@ figure img{display:block;width:100%;height:100%;object-fit:cover}
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(W, H, false);
     cam.aspect = W / H;
-    var d = 22.7;
-    cam.position.set(0, 2.4, d); cam.lookAt(0, -.25, 0);
+    var nr = document.querySelector(".name").getBoundingClientRect(), frac = Math.min(.6, Math.max(.32, 1.9 * nr.height / H));
+    var d = 4.6 / (frac * .4987), vh = .4987 * d, tt = Math.max(.03, (nr.top - r.top - .95 * nr.height) / H), L = 4.3 - (.5 - tt) * vh;
+    cam.position.set(0, L + 1.2, d); cam.lookAt(0, L, 0);
     cam.updateProjectionMatrix();
   }
   new ResizeObserver(size).observe(cv); size();
