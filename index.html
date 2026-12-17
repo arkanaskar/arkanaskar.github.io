@@ -53,7 +53,7 @@ figure img{display:block;width:100%;height:100%;object-fit:cover}
 .trick canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;transition:opacity 1.3s ease}
 .tin{position:relative;z-index:2;width:min(100%,980px);text-align:center;display:grid;justify-items:center;gap:clamp(12px,2.2vh,24px)}
 .kick{margin:0;font:600 14px Archivo,sans-serif;opacity:.6}
-.name{display:grid;font:400 clamp(84px,17vw,210px)/.86 Anton,"Archivo Black",Impact,sans-serif;letter-spacing:.01em}
+.name{display:grid;font:400 clamp(72px,min(17vw,22vh),210px)/.86 Anton,"Archivo Black",Impact,sans-serif;letter-spacing:.01em}
 .name span{grid-area:1/1;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
 .name .a{clip-path:polygon(0 0,100% 0,100% 34%,0 66%)}
 .name .b{clip-path:polygon(0 66%,100% 34%,100% 100%,0 100%)}
@@ -83,6 +83,20 @@ figure img{display:block;width:100%;height:100%;object-fit:cover}
 .trick .steps b{opacity:.35;transition:opacity .3s;padding-bottom:3px;border-bottom:2px solid transparent}
 .trick .steps b.on{opacity:1;border-color:var(--red)}
 @media(max-width:640px){.trick .steps{display:none}.trick .cap{font-size:13px;bottom:14px}}
+/* dark stage: snow shows, name gets a smoky red aura and a deep shadow */
+.trick{background:radial-gradient(120% 90% at 50% 38%,#24191a 0%,#120e0e 55%,#080707 100%);color:#f1ece2}
+.trick .kick,.trick .say{text-shadow:0 0 6px #0c0909,0 0 14px #0c0909,0 0 24px #0c0909}
+.trick .kick{opacity:.7}
+.name .a,.name .b{color:#f4efe6;text-shadow:0 .035em 0 #000,0 .12em .3em rgba(0,0,0,.85)}
+.name .g{color:#d0301f;filter:url(#smoke);opacity:.9;transform:scale(1.1,1.18) translateY(-.03em);animation:aura 3.6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes aura{to{opacity:.6;transform:scale(1.14,1.28) translateY(-.07em)}}
+.trick .tb{background:#f1ece2;color:#141414;border-color:#f1ece2}
+.trick .tb.ghost{background:transparent;color:#f1ece2}
+.trick .tb.hold{background:var(--red);border-color:var(--red);color:#fff}
+.card .f,.card .bk{box-shadow:0 14px 30px -12px rgba(0,0,0,.8)}
+.card .bk{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 14px 30px -12px rgba(0,0,0,.8)}
+@media(prefers-reduced-motion:reduce){.name .g{animation:none}}
+@media(max-height:820px) and (min-width:641px){.pin .trick{align-items:end;padding-bottom:62px}.trick .tin{gap:12px}.card{width:min(12.5vw,116px,13vh)}.table{height:calc(min(12.5vw,116px,13vh)*1.4 + 10px)}.name{font-size:clamp(64px,min(17vw,19vh),210px)}}
 .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;min-height:48px}
 .tb{min-height:48px;padding:0 24px;border:2px solid #141414;background:#141414;color:#f1ece2;font:800 14px Archivo,sans-serif;border-radius:999px;cursor:pointer;transition:transform .2s,background .2s,border-color .2s;touch-action:none}
 .tb:hover{transform:translateY(-1px)}
@@ -215,6 +229,7 @@ figure img{display:block;width:100%;height:100%;object-fit:cover}
 
 <div class="top"><span>Arka Naskar</span><span>Pronounced "Aurko"</span><span>London</span></div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="smoke" x="-30%" y="-60%" width="160%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="0.014 0.06" numOctaves="3" seed="4" result="n"><animate attributeName="baseFrequency" dur="7s" values="0.014 0.06;0.02 0.08;0.014 0.06" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="75" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="4"/></filter></svg>
 <div class="pin" id="pin">
 <section class="trick" id="trick" aria-label="A card trick. Pick a card, remember it, and Arka makes it disappear.">
   <canvas id="ink" aria-hidden="true"></canvas>
@@ -223,7 +238,7 @@ figure img{display:block;width:100%;height:100%;object-fit:cover}
   <div class="steps" id="steps" aria-hidden="true"><b class="on">Pawn</b><b>Knight</b><b>Queen</b><b>King</b></div>
   <div class="tin">
     <p class="kick">Before the CV, a small trick.</p>
-    <div class="name" aria-hidden="true"><span class="a">ARKA</span><span class="b">ARKA</span></div>
+    <div class="name" aria-hidden="true"><span class="g">ARKA</span><span class="a">ARKA</span><span class="b">ARKA</span></div>
     <p class="say" id="say" aria-live="polite">Pick a card. Don't click it. Just remember it.</p>
     <div class="table" id="table"></div>
     <div class="acts"><button class="tb" id="go" type="button">Got it</button><button class="tb ghost" id="how" type="button" hidden>How?</button></div>
@@ -513,13 +528,13 @@ figure img{display:block;width:100%;height:100%;object-fit:cover}
       var w = thick * taper * rough[s];
       top.push([c[0] + nx * w, c[1] + ny * w]); bot.push([c[0] - nx * w * .55, c[1] - ny * w * .55]);
     }
-    cx.fillStyle = '#141414';
+    cx.fillStyle = '#d62828';
     cx.beginPath(); cx.moveTo(top[0][0], top[0][1]);
     top.forEach(function(q){ cx.lineTo(q[0], q[1]); });
     for (var j = bot.length - 1; j >= 0; j--) cx.lineTo(bot[j][0], bot[j][1]);
     cx.closePath(); cx.fill();
     /* dry brush streaks */
-    cx.strokeStyle = '#141414'; cx.lineCap = 'round';
+    cx.strokeStyle = '#ff5a4a'; cx.lineCap = 'round';
     for (var q = 0; q < 7; q++) {
       var off = (q / 6 - .5) * thick * 2.6, st = .05 + q * .07, en = Math.min(p, .55 + q * .06);
       if (en <= st) continue;
@@ -543,9 +558,9 @@ figure img{display:block;width:100%;height:100%;object-fit:cover}
     if (!holding) return;
     var k = Math.min(1, (performance.now() - t0) / 900);
     cx.clearRect(0, 0, W, H);
-    cx.fillStyle = 'rgba(20,20,20,' + (.07 * k) + ')'; cx.fillRect(0, 0, W, H);
+    cx.fillStyle = 'rgba(0,0,0,' + (.25 * k) + ')'; cx.fillRect(0, 0, W, H);
     var a = pt(0), b = pt(1);
-    cx.setLineDash([2, 10]); cx.lineWidth = 1 + 2 * k; cx.strokeStyle = 'rgba(20,20,20,' + (.15 + .45 * k) + ')';
+    cx.setLineDash([2, 10]); cx.lineWidth = 1 + 2 * k; cx.strokeStyle = 'rgba(241,236,226,' + (.15 + .45 * k) + ')';
     cx.beginPath(); cx.moveTo(a[0], a[1]); cx.lineTo(b[0], b[1]); cx.stroke(); cx.setLineDash([]);
     go.style.setProperty('--k', k);
     requestAnimationFrame(charge);
@@ -700,7 +715,7 @@ figure img{display:block;width:100%;height:100%;object-fit:cover}
   });
   var sn = document.createElement('canvas'); sn.width = sn.height = 64;
   var snx = sn.getContext('2d'), sg = snx.createRadialGradient(32, 32, 0, 32, 32, 32);
-  sg.addColorStop(0, 'rgba(255,255,255,1)'); sg.addColorStop(.45, 'rgba(255,255,255,.95)'); sg.addColorStop(.6, 'rgba(120,120,135,.6)'); sg.addColorStop(1, 'rgba(120,120,135,0)');
+  sg.addColorStop(0, 'rgba(255,255,255,1)'); sg.addColorStop(.45, 'rgba(255,255,255,.95)'); sg.addColorStop(.6, 'rgba(255,255,255,.35)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
   snx.fillStyle = sg; snx.fillRect(0, 0, 64, 64);
   var NF = reduce ? 140 : 380, fp = new Float32Array(NF * 3), fs = new Float32Array(NF);
   for (var q = 0; q < NF; q++) { fp[q*3] = (Math.random() - .5) * 16; fp[q*3+1] = Math.random() * 11 - 1.5; fp[q*3+2] = (Math.random() - .5) * 10; fs[q] = .45 + Math.random() * .6; }
@@ -726,15 +741,28 @@ figure img{display:block;width:100%;height:100%;object-fit:cover}
   var sh = new T.Mesh(new T.PlaneGeometry(4.6, 4.6), new T.MeshBasicMaterial({map: new T.CanvasTexture(sc), transparent: true, depthWrite: false}));
   sh.rotation.x = -Math.PI / 2; sh.position.y = .002; scene.add(sh);
 
-  var W = 0, H = 0, TOPS = [4.2, 4.55, 4.65, 4.85], kOff = 0, camD = 20, camL = null;
+  var W = 0, H = 0, TOPS = [4.2, 4.55, 4.65, 4.85], fits = [], camD = 20, camL = null;
   function size(){
     var r = cv.getBoundingClientRect(); W = r.width; H = r.height; if (!W || !H) return;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(W, H, false);
     cam.aspect = W / H;
-    var nr = document.querySelector(".name").getBoundingClientRect(), frac = Math.min(.6, Math.max(.32, 1.9 * nr.height / H));
-    var d = 4.6 / (frac * .4987), vh = .4987 * d, tt = Math.max(.07, (nr.top - r.top - .95 * nr.height) / H), L = 0; kOff = (.5 - tt) * vh; camD = d; if (camL === null) camL = TOPS[shown || 0] - kOff;
-    cam.position.set(0, camL + 1.2, d); cam.lookAt(0, camL, 0);
+    cam.updateProjectionMatrix();
+    var nr = document.querySelector(".name").getBoundingClientRect(), nh = nr.height;
+    var frac = Math.min(.8, Math.max(.4, 2.6 * nh / H)), tt = Math.max(.03, (nr.top - r.top - 1.45 * nh) / H);
+    fits = TOPS.map(function(top){
+      var d = 20, L = top / 2, a = new T.Vector3(), b = new T.Vector3();
+      for (var i = 0; i < 10; i++) {
+        cam.position.set(0, L + 1.2, d); cam.lookAt(0, L, 0); cam.updateMatrixWorld();
+        a.set(0, top, 0).project(cam); b.set(0, 0, 0).project(cam);
+        var ya = (1 - a.y) / 2 * H, yb = (1 - b.y) / 2 * H;
+        d *= (yb - ya) / (frac * H);
+        L -= (ya - tt * H) / H * .4987 * d;
+      }
+      return {d: d, L: L};
+    });
+    if (camL === null) { camL = fits[shown || 0].L; camD = fits[shown || 0].d; }
+    cam.position.set(0, camL + 1.2, camD); cam.lookAt(0, camL, 0);
     cam.updateProjectionMatrix();
   }
   new ResizeObserver(size).observe(cv); size();
@@ -792,7 +820,7 @@ figure img{display:block;width:100%;height:100%;object-fit:cover}
     body.rotation.y = rot;
     var sy = Math.max(.6, Math.min(1.4, s)); body.scale.set(1 / Math.sqrt(sy), sy, 1 / Math.sqrt(sy));
     var k = Math.max(.35, 1 - y / 4); sh.scale.set(k, k, k); sh.material.opacity = k;
-    camL += (TOPS[shown] - kOff - camL) * (1 - Math.exp(-3 * dt));
+    var ft = fits[shown]; if (ft) { var e = 1 - Math.exp(-3 * dt); camL += (ft.L - camL) * e; camD += (ft.d - camD) * e; }
     cam.position.set(0, camL + 1.2, camD); cam.lookAt(0, camL, 0);
     renderer.render(scene, cam);
     var r = pin.getBoundingClientRect(), vis = r.bottom > 0 && r.top < innerHeight;
