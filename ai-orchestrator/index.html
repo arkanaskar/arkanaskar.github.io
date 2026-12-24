@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Arka Naskar, AI orchestrator in London</title>
+<meta name="claude:search" content="Personal web page for Arka Naskar, an AI orchestrator in London. It shows how two AI agents run a daily news feed, with a bar chart of what the checker caught, the daily schedule, the rules and a small fact-checking game. Bold yellow, black and red poster style. Also: portfolio page, about page.">
+<meta name="description" content="Arka Naskar (say it Aurko) is an AI orchestrator in London. I run two AIs that read the news for me. One is the editor. The other is told not to trust it. Here is what it caught in 15 days.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://arkanaskar.github.io/ai-orchestrator/">
+<meta property="og:title" content="Arka Naskar, AI orchestrator in London">
+<meta property="og:description" content="I run two AIs that read the news for me. One is the editor. The other is told not to trust it. Here is what it caught in 15 days.">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://arkanaskar.github.io/ai-orchestrator/">
+<meta property="og:image" content="https://arkanaskar.github.io/og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfilePage","url":"https://arkanaskar.github.io/ai-orchestrator/","dateModified":"2026-12-24","mainEntity":{"@type":"Person","name":"Arka Naskar","alternateName":"Aurko","jobTitle":"AI orchestrator","url":"https://arkanaskar.github.io/","homeLocation":{"@type":"City","name":"London"},"sameAs":["https://www.linkedin.com/in/arkanaskar/","https://pronouncedaurko.substack.com/"]}}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6c90e;--ink:#111;--red:#d62828;--paper:#fff8dc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+section,header,footer{padding:clamp(40px,6vw,80px) max(5vw,16px,calc((100vw - 1180px)/2))}
+h1,h2,h3{font-family:"Archivo Black",sans-serif;font-weight:400;line-height:1;margin:0 0 18px;text-transform:uppercase;letter-spacing:-.01em}
+h1{font-size:clamp(36px,6.6vw,84px);max-width:15ch}
+h1 em{font-style:normal;color:var(--red)}
+h2{font-size:clamp(30px,5vw,60px)}
+h3{font-size:clamp(20px,2.2vw,26px);line-height:1.1;margin-bottom:8px}
+p{max-width:62ch;margin:0 0 14px}
+a{color:inherit;font-weight:800;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 24px;padding:0 max(5vw,16px);background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.top a{text-decoration:none}
+.tabs{display:flex;gap:26px}
+.tabs a{position:relative;padding:18px 0 14px;opacity:.7}
+.tabs a:hover,.tabs a[aria-current]{opacity:1}
+.tabs a[aria-current]::before{content:"";position:absolute;top:0;left:50%;margin-left:-8px;border:8px solid transparent;border-top:10px solid #ff4a3d;border-bottom:0}
+header p{font-size:clamp(18px,2vw,22px);font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:clamp(2px,.6vw,6px);height:190px;margin:40px 0 8px;border-bottom:5px solid var(--ink)}
+.bars i{flex:1;background:var(--ink);position:relative;font-style:normal}
+.bars b{position:absolute;bottom:100%;left:0;right:0;text-align:center;font-size:13px}
+.ends{display:flex;justify-content:space-between;font-size:14px;font-weight:800}
+.paper{background:var(--paper)}
+.day,footer{background:var(--ink);color:var(--bg)}
+ol{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+ol li{background:var(--paper);color:var(--ink);padding:18px}
+ol .chk{background:var(--red);color:#fff}
+time{display:block;font:400 36px/1 "Archivo Black",sans-serif;margin-bottom:10px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 48px;margin-top:26px}
+.card{background:#fff;border:5px solid var(--ink);box-shadow:10px 10px 0 var(--red);padding:clamp(18px,3vw,30px);max-width:760px;min-height:280px}
+.card h3{font-size:clamp(22px,3vw,32px)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button{font:800 15px Archivo,sans-serif;min-height:46px;padding:8px 18px;border:3px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+button:hover,button.go{background:var(--ink);color:var(--bg)}
+small{font-size:14px}
+@media(max-width:760px){ol{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.bars b{font-size:11px}time{font-size:28px}}
+@media(max-width:480px){.top>span{display:none}ol{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="top"><span>Arka Naskar</span><nav class="tabs" aria-label="Pages"><a href="https://arkanaskar.github.io/">Home</a><a href="https://arkanaskar.github.io/ai-orchestrator/" aria-current="page">AI orchestrator</a></nav></div>
+<header>
+<h1>I hired an AI to <em>not trust</em> my other AI</h1>
+<p>I'm Arka Naskar. You say it "Aurko". I stumbled upon the term "AI orchestrator", and it turns out I am one. I give AIs jobs and then stop them from marking their own homework. I don't code, but I'm learning.</p>
+<p>Most people my age tell me how they feel way behind. I used to be one of them, so I built my own "get to know" app.</p>
+<p>One AI edits it. A second one checks its work against the front pages. Between 9 and 23 December it found 89 stories the editor didn't have.</p>
+<div class="bars" role="img" aria-label="Stories the checker added in each of 29 checks from 9 to 23 December 2026. The total is 89. The most in one check was 8. Two checks added none."><i style="height:24%"><b>2</b></i><i style="height:72%"><b>6</b></i><i style="height:24%"><b>2</b></i><i style="height:72%"><b>6</b></i><i style="height:48%"><b>4</b></i><i style="height:48%"><b>4</b></i><i style="height:48%"><b>4</b></i><i style="height:48%"><b>4</b></i><i style="height:1.5%"><b>0</b></i><i style="height:36%"><b>3</b></i><i style="height:36%"><b>3</b></i><i style="height:24%"><b>2</b></i><i style="height:24%"><b>2</b></i><i style="height:12%"><b>1</b></i><i style="height:96%"><b>8</b></i><i style="height:24%"><b>2</b></i><i style="height:72%"><b>6</b></i><i style="height:36%"><b>3</b></i><i style="height:24%"><b>2</b></i><i style="height:1.5%"><b>0</b></i><i style="height:24%"><b>2</b></i><i style="height:48%"><b>4</b></i><i style="height:36%"><b>3</b></i><i style="height:12%"><b>1</b></i><i style="height:48%"><b>4</b></i><i style="height:36%"><b>3</b></i><i style="height:36%"><b>3</b></i><i style="height:24%"><b>2</b></i><i style="height:36%"><b>3</b></i></div>
+<div class="ends"><span>9 December</span><span>23 December</span></div>
+<p style="margin-top:14px"><small>Each bar is one check. The number is how many stories the checker had to add.</small></p>
+</header>
+
+<section class="paper">
+<h2>One in five wasn't there</h2>
+<p>The checker ran 29 times. It decided 463 front-page stories were worth having. The editor already had 374 of them. The other 89, about 19%, had to be added.</p>
+<p>In fairness to the editor, some of those broke after it had clocked off. Also, big stories run for days, so some got counted more than once.</p>
+<p>Only two checks out of 29 came back clean. If I'd used one AI and trusted it, I'd never have known.</p>
+</section>
+
+<section class="day">
+<h2>A day in the newsroom</h2>
+<p>The app is called Seven Percent. Both of its staff are Claude. Same brain, different orders. The checker's orders include the line "You do not trust the editor."</p>
+<ol>
+<li><time>06:50</time><b>The editor</b> finds the morning's stories and writes me a quiz on them.</li>
+<li class="chk"><time>09:15</time><b>The checker</b> reads the front pages and adds what's missing.</li>
+<li><time>12:20</time><b>The editor</b> comes back for anything that's happened since.</li>
+<li class="chk"><time>18:15</time><b>The checker</b> does it all again. It still doesn't trust anyone.</li>
+</ol>
+</section>
+
+<section class="paper">
+<h2>The house rules</h2>
+<div class="two">
+<div><h3>Ten copies are one source</h3><p>If ten sites rewrite the same Reuters story, that counts once.</p></div>
+<div><h3>Say "nothing" when it's nothing</h3><p>If a topic has no news that can be verified, the app says so. It isn't allowed to pad.</p></div>
+<div><h3>Mistakes stay on the page</h3><p>When a story turns out wrong, the fix gets added and the old error stays where I can see it.</p></div>
+<div><h3>Show me what you skipped</h3><p>The checker lists every story it left out, with a reason. I can disagree with it.</p></div>
+</div>
+</section>
+
+<section class="game">
+<h2>Do my job for a minute</h2>
+<p>An AI brings you a story. You decide what it's worth. These four are made up. The rules are the real ones.</p>
+<div class="card" id="game" aria-live="polite"><h3>A supermarket is selling crisps one at a time</h3><p>Two newspapers have it. The second one says "according to" the first one.</p><p>That's one source wearing two hats, so it's reported, not confirmed.</p></div>
+</section>
+
+<section class="paper">
+<h2>Other things I've made with AI</h2>
+<div class="two">
+<div><h3>A negotiator</h3><p>I made Claude a skill for hard conversations. It borrows its manners from Patrick Jane, Harvey Specter and the Wylers from The Diplomat, and its facts from research. It's allowed to tell me the deal is bad and I should leave.</p></div>
+<div><h3>My website</h3><p>I built it by telling Claude what I wanted. There's a card trick on it. <a href="https://arkanaskar.github.io/">Go and pick a card</a>.</p></div>
+<div><h3>A newsletter helper</h3><p>AI helps me dig through my week and hunt the news for <a href="https://pronouncedaurko.substack.com/">Pronounced Aurko</a>. Nothing goes out until I say yes.</p></div>
+<div><h3>This page</h3><p>Also made with Claude. The first version read like my CV, so I sent it back.</p></div>
+</div>
+</section>
+
+<section class="day">
+<h2>So what is an AI orchestrator?</h2>
+<p>An AI orchestrator is a person who gets several AIs to finish one job together. They decide who does what, who checks whom, and when everybody has to stop and ask.</p>
+<p>You don't have to know how to code to do it. I don't. I say what I want in plain words, read what comes back and send it back when it's wrong.</p>
+<p>It's also a name for software that connects AI models. I'm the other kind. I need lunch.</p>
+<p>Am I the best one? I asked the judge. The judge was me.</p>
+</section>
+
+<footer>
+<h2>Got a job for me and the robots?</h2>
+<p><a href="https://www.linkedin.com/in/arkanaskar/">Message me on LinkedIn</a>.</p>
+<p>I know a lot of people are not reading this. But they will someday.</p>
+<small>Numbers are from the checker's own reports, 9 to 23 December 2026. Page updated 24 December 2026.</small>
+</footer>
+<script>
+{
+const Q=[
+["A supermarket is selling crisps one at a time","Two newspapers have it. The second one says \"according to\" the first one.","Reported","That's one source wearing two hats."],
+["A train arrived early","The train company announced it on its own website.","Confirmed","It's their train. An official source counts on its own."],
+["The meal deal is going up to £9","One angry post. 40,000 likes.","Bin it","Likes aren't sources. It's a lead, so go and find someone who knows."],
+["A pigeon has been elected to the council","One national paper says yes. The council says no.","Disputed","Two serious sources disagree, so you show both sides. And the pigeon."]
+];
+const box=document.getElementById('game');let n=0,right=0;
+const el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e};
+const ask=()=>{const q=Q[n],b=el('div','','btns');
+for(const o of ['Confirmed','Reported','Disputed','Bin it']){const k=el('button',o);k.type='button';k.addEventListener('click',()=>tell(o));b.append(k)}
+box.replaceChildren(el('h3',q[0]),el('p',q[1]),b)};
+const tell=o=>{const q=Q[n],ok=o===q[2];if(ok)right++;n++;
+const b=el('div','','btns'),k=el('button',n<Q.length?'Next story':'How did I do?','go');k.type='button';k.addEventListener('click',n<Q.length?ask:end);b.append(k);
+box.replaceChildren(el('h3',ok?'Yes. '+q[2]+'.':'No. '+q[2]+'.'),el('p',q[3]),b);k.focus()};
+const end=()=>{const b=el('div','','btns'),k=el('button','Go again','go');k.type='button';k.addEventListener('click',()=>{n=0;right=0;ask()});b.append(k);
+box.replaceChildren(el('h3',right+' out of 4'),el('p',right===4?"You're hired. The pay is a meal deal.":right>1?"Not bad. The checker would still like a word.":"You'd have made the pigeon mayor."),b);k.focus()};
+ask();
+}
+</script>
+</body>
+</html>
