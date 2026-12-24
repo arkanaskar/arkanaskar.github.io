@@ -45,8 +45,16 @@ figure img{display:block;width:100%;height:100%;object-fit:cover}
 .dark .tag{background:var(--bg);color:var(--ink)}
 
 /* top bar */
-.top{display:flex;justify-content:space-between;gap:16px;padding:16px max(5vw,16px);background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 24px;padding:0 max(5vw,16px);background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.top span{padding:16px 0}
 .top span:nth-child(2){opacity:.6}
+.top a{color:inherit;text-decoration:none}
+.top a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.tabs{display:flex;gap:26px}
+.tabs a{position:relative;padding:18px 0 14px;opacity:.7}
+.tabs a:hover,.tabs a[aria-current]{opacity:1}
+.tabs a[aria-current]::before{content:"";position:absolute;top:0;left:50%;margin-left:-8px;border:8px solid transparent;border-top:10px solid #ff4a3d;border-bottom:0}
+@media(max-width:560px){.top span{padding:14px 0 4px}.tabs{flex-basis:100%}}
 
 /* rice hero */
 .trick{position:relative;min-height:min(88vh,780px);display:grid;place-items:center;padding:48px max(5vw,16px) 36px;background:#f1ece2;color:#141414;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
@@ -227,7 +235,7 @@ figure img{display:block;width:100%;height:100%;object-fit:cover}
 </head>
 <body>
 
-<div class="top"><span>Arka Naskar</span><span>Pronounced "Aurko"</span><span>London</span></div>
+<div class="top"><span>Arka Naskar</span><span>Pronounced "Aurko"</span><span>London</span><nav class="tabs" aria-label="Pages"><a href="https://arkanaskar.github.io/" aria-current="page">Home</a><a href="https://arkanaskar.github.io/ai-orchestrator/">AI orchestrator</a></nav></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="smoke" x="-30%" y="-60%" width="160%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="0.014 0.06" numOctaves="3" seed="4" result="n"><animate attributeName="baseFrequency" dur="7s" values="0.014 0.06;0.02 0.08;0.014 0.06" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="75" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="4"/></filter></svg>
 <div class="pin" id="pin">
