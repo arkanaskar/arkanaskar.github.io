@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Arka Naskar, AI orchestrator in London</title>
-<meta name="claude:search" content="Personal web page for Arka Naskar, an AI orchestrator in London. It shows how two AI agents run a daily news feed, with a bar chart of what the checker caught, the daily schedule, the rules, a Marketing Engineering project that scored 100% and a small fact-checking game. Bold yellow, black and red poster style. Also: portfolio page, about page.">
+<meta name="claude:search" content="Personal web page for Arka Naskar, an AI orchestrator in London. It shows how two AI agents run a daily news feed, with a 3D wall of 463 front pages showing the 89 the checker had to add, the daily schedule, the rules, a Marketing Engineering project that scored 100% and a small fact-checking game. Bold yellow, black and red poster style. Also: portfolio page, about page.">
 <meta name="description" content="Arka Naskar (say it Aurko) is an AI orchestrator in London. I run two AIs that read the news for me. One is the editor. The other is told not to trust it. Here is what it caught in 15 days, plus the AI agent plan that scored 100%.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://arkanaskar.github.io/ai-orchestrator/">
@@ -35,22 +35,27 @@ a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offs
 .tabs a{position:relative;padding:18px 0 14px;opacity:.7}
 .tabs a:hover,.tabs a[aria-current]{opacity:1}
 .tabs a[aria-current]::before{content:"";position:absolute;top:0;left:50%;margin-left:-8px;border:8px solid transparent;border-top:10px solid #ff4a3d;border-bottom:0}
+header{overflow:hidden}
 header p{font-size:clamp(18px,2vw,22px);font-weight:600}
-.bars{display:flex;align-items:flex-end;gap:clamp(2px,.6vw,6px);height:190px;margin:40px 0 8px;border-bottom:5px solid var(--ink)}
-.bars i{flex:1;min-width:0;background:var(--ink);position:relative;font-style:normal}
-.bars b{position:absolute;bottom:100%;left:0;right:0;text-align:center;font-size:13px}
-.ends{display:flex;justify-content:space-between;font-size:14px;font-weight:800}
+.ask{margin:56px 0 26px;max-width:20ch}
+.wall{display:grid;grid-template:"e c" auto "s s" auto/79.5fr 20.5fr}
+.wall p{margin:0 0 12px;font-weight:800;font-size:18px;line-height:1.2;max-width:none}
+.wall b{display:block;font:400 clamp(54px,7vw,96px)/.95 "Archivo Black",sans-serif}
+.wall .e{grid-area:e}.wall .c{grid-area:c;color:#b31717}
+.wall .stage{grid-area:s;height:110px;background:linear-gradient(90deg,var(--ink) 80.8%,var(--red) 0)}
+.wall.live .stage{height:auto;background:none;position:relative;cursor:pointer;touch-action:manipulation}
+.wall.live canvas{position:absolute;pointer-events:none}
+.fire{position:relative;background:var(--red);color:#fff;font:400 20px "Archivo Black",sans-serif;padding:14px 26px;box-shadow:6px 6px 0 var(--ink)}
+.fire:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
+.fire[hidden]{display:none}
+@media(max-width:700px){.wall{grid-template:"c" auto "s" auto "e" auto/minmax(0,1fr)}.wall .stage{height:260px;background:linear-gradient(var(--red) 19.2%,var(--ink) 0)}.wall p{display:flex;align-items:center;gap:12px}.wall .e{margin:4px 0 22px}}
 .lead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
 .lead h1{font-size:clamp(36px,5.4vw,72px);color:#fff;text-shadow:1px 1px 0 #15130f,2px 2px 0 #15130f,3px 3px 0 #15130f,4px 4px 0 #15130f,5px 5px 0 #15130f,6px 6px 0 #15130f}
 .lead h1 em{text-shadow:1px 1px 0 #7d0c0c,2px 2px 0 #7d0c0c,3px 3px 0 #7d0c0c,4px 4px 0 #7d0c0c,5px 5px 0 #7d0c0c,6px 6px 0 #7d0c0c}
 .bots{position:relative;height:clamp(340px,44vw,540px);border:0;background:radial-gradient(closest-side,#ffe04a,transparent);padding:0;touch-action:manipulation}
 .bots:hover{background:radial-gradient(closest-side,#ffe04a,transparent);color:var(--ink)}
-.bots canvas,.bars canvas{position:absolute;inset:0;width:100%;height:100%}
+.bots canvas{position:absolute;inset:0;width:100%;height:100%}
 .bots span{position:absolute;left:0;right:0;bottom:0}
-.bars.live{height:auto;align-items:stretch;position:relative;gap:0;border:0;margin-bottom:0;cursor:pointer}
-.bars.live i{background:none;height:auto!important}
-.bars.live b{position:static;display:block;padding-top:calc(var(--h) + 8px)}
-.bars.live::after{content:"";position:absolute;left:0;right:0;top:var(--h);border-bottom:5px solid var(--ink)}
 .no3d .bots{display:none}
 @media(max-width:860px){.lead{grid-template-columns:minmax(0,1fr)}}
 .paper{background:var(--paper)}
@@ -66,7 +71,7 @@ time{display:block;font:400 36px/1 "Archivo Black",sans-serif;margin-bottom:10px
 button{font:800 15px Archivo,sans-serif;min-height:46px;padding:8px 18px;border:3px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
 button:hover,button.go{background:var(--ink);color:var(--bg)}
 small{font-size:14px}
-@media(max-width:760px){ol{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.bars b{font-size:11px}time{font-size:28px}}
+@media(max-width:760px){ol{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}time{font-size:28px}}
 @media(max-width:480px){.top>span{display:none}ol{grid-template-columns:minmax(0,1fr)}}
 .n{display:block;font:400 36px/1 "Archivo Black",sans-serif;margin-bottom:10px}
 .marks{margin-bottom:44px}
@@ -90,9 +95,14 @@ small{font-size:14px}
 </div>
 <button class="bots" id="bots" type="button" aria-label="Poke the two robots: the editor in black and the checker in red"><canvas aria-hidden="true"></canvas><span>The editor and the checker. Poke one.</span></button>
 </div>
-<div class="bars" id="balls" role="img" aria-label="Stories the checker added in each of 29 checks from 9 to 23 December 2026. The total is 89. The most in one check was 8. Two checks added none."><i style="height:24%"><b>2</b></i><i style="height:72%"><b>6</b></i><i style="height:24%"><b>2</b></i><i style="height:72%"><b>6</b></i><i style="height:48%"><b>4</b></i><i style="height:48%"><b>4</b></i><i style="height:48%"><b>4</b></i><i style="height:48%"><b>4</b></i><i style="height:1.5%"><b>0</b></i><i style="height:36%"><b>3</b></i><i style="height:36%"><b>3</b></i><i style="height:24%"><b>2</b></i><i style="height:24%"><b>2</b></i><i style="height:12%"><b>1</b></i><i style="height:96%"><b>8</b></i><i style="height:24%"><b>2</b></i><i style="height:72%"><b>6</b></i><i style="height:36%"><b>3</b></i><i style="height:24%"><b>2</b></i><i style="height:1.5%"><b>0</b></i><i style="height:24%"><b>2</b></i><i style="height:48%"><b>4</b></i><i style="height:36%"><b>3</b></i><i style="height:12%"><b>1</b></i><i style="height:48%"><b>4</b></i><i style="height:36%"><b>3</b></i><i style="height:36%"><b>3</b></i><i style="height:24%"><b>2</b></i><i style="height:36%"><b>3</b></i></div>
-<div class="ends"><span>9 December</span><span>23 December</span></div>
-<p style="margin-top:14px"><small>Each column is one check. Each ball is one story the checker had to add. The number is how many.</small></p>
+<h2 class="ask">Fire the second AI and one in five stories goes missing</h2>
+<div class="wall" id="wall">
+<p class="e"><b>374</b><span>stories the editor already had</span></p>
+<p class="c"><b>89</b><span data-here="the checker had to add" data-gone="gone. You'd never know.">the checker had to add</span></p>
+<div class="stage" role="img" aria-label="463 front pages in one wall. 374 are black: the editor already had those. 89 are red, about one in five: the checker had to add them."></div>
+</div>
+<button class="fire" id="fire" type="button" aria-pressed="false" hidden>Fire the checker</button>
+<p style="margin-top:18px"><small>One front page is one story the checker thought was worth having. 463 of them, over 29 checks, 9 to 23 December 2026.</small></p>
 </header>
 
 <section class="paper">

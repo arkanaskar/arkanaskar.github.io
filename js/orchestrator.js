@@ -1,5 +1,5 @@
-/* AI orchestrator page: two robots who don't trust each other, and one ball for every story the checker added. */
-import { T, reduce, phone, COL, makeRenderer, studio, sun, gloss, rounded, drawTex, play } from './kit.js';
+/* AI orchestrator page: two robots who don't trust each other, and a wall with one front page for every story. */
+import { T, C, reduce, COL, makeRenderer, studio, sun, gloss, rounded, drawTex, play } from './kit.js';
 
 const block = (w, h, d, r, b = .06) => new T.ExtrudeGeometry(rounded(w - 2 * b, h - 2 * b, r), { depth: d - 2 * b, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 5, curveSegments: 12 }).translate(0, 0, -(d - 2 * b) / 2);
 
@@ -56,31 +56,67 @@ function bots() {
   size(); new ResizeObserver(() => { size(); tick(.001); }).observe(btn); tick(.001); play(canvas, renderer, tick);
 }
 
-/* ---------- 89 balls ---------- */
-function balls() {
-  const box = document.getElementById('balls'), nums = [...box.querySelectorAll('b')].map(b => +b.textContent), N = nums.length, most = Math.max(...nums);
-  const canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true'); box.append(canvas); box.classList.add('live');
-  const renderer = makeRenderer(canvas), scene = new T.Scene(), cam = new T.OrthographicCamera(0, 1, 1, 0, .1, 40); cam.position.z = 20;
-  scene.environment = studio(renderer); scene.environmentIntensity = .85; const l = sun(scene, { x: -6, y: 9, z: 10, power: 2.6, area: 17 }); l.position.set(N / 2 - 6, 9, 10); l.target.position.set(N / 2, 2, 0); scene.add(new T.HemisphereLight(0xffffff, 0xe0b060, .8));
-  const wall = new T.Mesh(new T.PlaneGeometry(200, 60), new T.ShadowMaterial({ color: 0x5a2c00, opacity: .26 })); wall.position.z = -.5; wall.receiveShadow = true; scene.add(wall);
-  const total = nums.reduce((a, b) => a + b, 0), R = .455, mesh = new T.InstancedMesh(new T.SphereGeometry(R, phone ? 20 : 32, phone ? 14 : 22), gloss(COL.red), total); mesh.castShadow = mesh.receiveShadow = true; mesh.frustumCulled = false; scene.add(mesh);
-  let id = 0; const cols = nums.map((n, c) => Array.from({ length: n }, (_, j) => ({ id: id++, y: most + 3 + j * 1.6 + c * .28 + Math.random(), v: 0 }))), o = new T.Object3D(); let row = 9.6, moving = true;
+/* ---------- one front page for every story: black ones the editor had, red ones the checker added ---------- */
+function wall() {
+  const box = document.getElementById('wall'), stage = box.querySelector('.stage'), btn = document.getElementById('fire'), said = box.querySelector('.c span'), HAD = 374, ADDED = 89, ALL = HAD + ADDED, PH = 1.25;
+  const canvas = document.createElement('canvas'); canvas.setAttribute('aria-hidden', 'true'); stage.append(canvas); box.classList.add('live'); btn.hidden = false;
+  const renderer = makeRenderer(canvas), scene = new T.Scene(), cam = new T.PerspectiveCamera(9, 1, 10, 900);
+  scene.environment = studio(renderer); scene.environmentIntensity = .75; const l = sun(scene, { power: 2.6, area: 26 }); l.shadow.camera.far = 90; scene.add(new T.HemisphereLight(0xffffff, 0xe0b060, .8));
+  const back = new T.Mesh(new T.PlaneGeometry(400, 200), new T.ShadowMaterial({ color: 0x5a2c00, opacity: .25 })), floor = back.clone(); back.position.z = -.3; floor.rotation.x = -Math.PI / 2; back.receiveShadow = floor.receiveShadow = true; scene.add(back, floor);
+  const hole = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({ color: 0xcf9c00 })); hole.position.z = -.25; scene.add(hole);
+  const page = (bg, fg) => drawTex(96, 120, (g, w, h) => { g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = fg; g.fillRect(14, 16, 68, 13); g.globalAlpha = .38; g.fillRect(14, 42, 30, 30); for (let y = 42; y < 104; y += 13) g.fillRect(y < 74 ? 52 : 14, y, y < 74 ? 30 : 68, 4); });
+  const geo = new T.BoxGeometry(.9, PH - .1, .32);
+  const make = (n, side, bg, fg) => { const s = new T.MeshStandardMaterial({ color: side, roughness: .5 }), m = new T.InstancedMesh(geo, [s, s, s, s, new T.MeshStandardMaterial({ map: page(bg, fg), roughness: .45 }), s], n); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; scene.add(m); return m; };
+  const mesh = [make(HAD, 0x15130f, '#15130f', '#f6c90e'), make(ADDED, 0xb31717, '#cf1616', '#ffffff')];
+  const tiles = Array.from({ length: ALL }, (_, i) => ({ i, red: i >= HAD, home: new T.Vector3(), p: new T.Vector3(), v: new T.Vector3(), q: new T.Quaternion(), wait: 0, b: null })), reds = tiles.slice(HAD), none = new T.Quaternion();
+  let world, fired = false, W = 43, H = 11, tall = false, t = 0, acc = 0, first = true;
+  /* wide screens fill column by column, 34 black then 8 red; phones fill row by row, 17 black then 4 red */
+  function plan(isTall) {
+    tall = isTall; W = tall ? 22 : 43; H = tall ? 22 : 11;
+    for (const a of tiles) { const c = tall ? a.i % W : Math.floor(a.i / H), r = tall ? Math.floor(a.i / W) : a.i % H; a.home.set(c - W / 2 + .5, (r + .5) * PH, 0); }
+    if (tall) { hole.scale.set(22, 4 * PH, 1); hole.position.set(0, 19 * PH, -.25); } else { hole.scale.set(8, 11 * PH, 1); hole.position.set(38 - W / 2, 5.5 * PH, -.25); }
+    l.position.set(-14, 30, 34); l.target.position.set(0, 7, 0);
+    world = new C.World({ gravity: new C.Vec3(0, -38, 0) }); world.allowSleep = true; world.broadphase = new C.SAPBroadphase(world); world.solver.iterations = 7; world.defaultContactMaterial.friction = .35; world.defaultContactMaterial.restitution = .25;
+    const fix = (shape, x, y, z, rx = 0, ry = 0) => { const b = new C.Body({ mass: 0, shape }); b.position.set(x, y, z); b.quaternion.setFromEuler(rx, ry, 0); world.addBody(b); };
+    fix(new C.Plane(), 0, 0, 0, -Math.PI / 2); fix(new C.Plane(), 0, 0, -.2); fix(new C.Plane(), -W / 2, 0, 0, 0, Math.PI / 2); fix(new C.Plane(), W / 2, 0, 0, 0, -Math.PI / 2); fix(new C.Plane(), 0, 0, 7.5, 0, Math.PI);
+    fix(new C.Box(tall ? new C.Vec3(11, 17 * PH / 2, .2) : new C.Vec3(17, 11 * PH / 2, .2)), tall ? 0 : 17 - W / 2, tall ? 17 * PH / 2 : 5.5 * PH, 0);
+    for (const a of tiles) { a.b = null; a.v.set(0, 0, 0); a.q.identity(); a.wait = 0; a.p.copy(a.home); }
+  }
+  function drop() { for (const a of tiles) { a.wait = a.red ? 1 + (a.i - HAD) * .005 : a.i * .0013; a.p.set(a.home.x, a.home.y + (tall ? 34 : 22), a.red ? 5 : 0); } }
+  function fire() {
+    fired = !fired; btn.textContent = fired ? 'Hire it back' : 'Fire the checker'; btn.setAttribute('aria-pressed', fired); box.classList.toggle('fired', fired); said.textContent = said.dataset[fired ? 'gone' : 'here'];
+    for (const a of reds) {
+      if (fired) { a.wait = 0; a.b = new C.Body({ mass: 1, shape: new C.Box(new C.Vec3(.45, PH / 2 - .05, .16)), linearDamping: .05, angularDamping: .15, sleepSpeedLimit: .5, sleepTimeLimit: .4 }); a.b.position.set(a.p.x, a.p.y, Math.max(.2, a.p.z)); a.b.velocity.set((Math.random() - (tall ? .5 : .75)) * 9, Math.random() * 6, 5 + Math.random() * 9); a.b.angularVelocity.set(Math.random() * 6 - 3, Math.random() * 6 - 3, Math.random() * 6 - 3); world.addBody(a.b); }
+      else if (a.b) { a.p.copy(a.b.position); a.q.copy(a.b.quaternion); a.v.set(0, 9, 4); world.removeBody(a.b); a.b = null; a.wait = (a.i - HAD) * .006; }
+    }
+    if (reduce) { for (let i = 0; i < 300; i++) step(1 / 60); draw(); }
+  }
+  let mx = 99, my = 99; const ray = new T.Raycaster(), hit = new T.Vector3(), front = new T.Plane(new T.Vector3(0, 0, 1), 0), v2 = new T.Vector2();
+  if (!reduce) {
+    const aim = e => { const r = canvas.getBoundingClientRect(); v2.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(v2, cam); if (ray.ray.intersectPlane(front, hit)) { mx = hit.x; my = hit.y; } };
+    stage.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') aim(e); }); stage.addEventListener('pointerleave', () => (mx = my = 99));
+    stage.addEventListener('click', e => { aim(e); for (const a of tiles) if (!a.b) { const k = Math.hypot(a.home.x - mx, a.home.y - my); a.v.z += 26 * Math.exp(-k * k / 14); } mx = my = 99; });
+  }
+  btn.addEventListener('click', fire);
   function step(dt) {
-    moving = false;
-    for (const col of cols) {
-      col.forEach(b => { b.v -= 34 * dt; b.y += b.v * dt; });
-      for (let k = 0; k < 3; k++) col.forEach((b, j) => { const p = col[j - 1], low = p ? p.y + 2 * R : R; if (b.y < low) { const pv = p ? p.v : 0, e = b.v - pv; b.y = low; if (e < 0) { b.v = e < -2.5 ? Math.min(6, -e * .32) : pv > 0 ? pv : 0; } } });
-      col.forEach(b => { if (Math.abs(b.v) > .3) moving = true; });
+    t += dt; world.step(dt);
+    for (const a of tiles) {
+      if (a.b) { a.p.copy(a.b.position); a.q.copy(a.b.quaternion); continue; }
+      if (a.wait > 0) { a.wait -= dt; continue; }
+      const k = (a.home.x - mx) ** 2 + (a.home.y - my) ** 2, z = k < 30 ? 1.5 * Math.exp(-k / 5) : 0;
+      a.v.x += ((a.home.x - a.p.x) * 130 - a.v.x * 17) * dt; a.v.y += ((a.home.y - a.p.y) * 130 - a.v.y * 17) * dt; a.v.z += ((z - a.p.z) * 130 - a.v.z * 13) * dt; a.p.addScaledVector(a.v, dt); a.q.slerp(none, Math.min(1, dt * 9));
     }
   }
-  function draw() { cols.forEach((col, c) => col.forEach(b => { o.position.set(c + .5, b.y, 0); o.updateMatrix(); mesh.setMatrixAt(b.id, o.matrix); })); mesh.instanceMatrix.needsUpdate = true; renderer.render(scene, cam); }
-  const hop = (c, f) => cols[c]?.forEach((b, j) => { b.v = Math.max(b.v, f + j * .9); });
-  function size() { const w = box.clientWidth, u = w / N; row = Math.max(most + 1.2, Math.min(150 / u, 16)); const h = Math.round(row * u); box.style.setProperty('--h', h + 'px'); canvas.style.height = h + 'px'; renderer.setSize(w, h, false); cam.right = N; cam.top = row; cam.updateProjectionMatrix(); }
-  size(); if (reduce) for (let i = 0; i < 900; i++) step(1 / 60);
-  let over = -1; const col = e => { const r = box.getBoundingClientRect(); return Math.floor((e.clientX - r.left) / r.width * N); };
-  if (!reduce) { box.addEventListener('pointermove', e => { const c = col(e); if (e.pointerType === 'mouse' && c !== over) { over = c; hop(c, 4.5); } }); box.addEventListener('pointerleave', () => (over = -1)); box.addEventListener('click', e => { const c = col(e); for (let i = 0; i < N; i++) hop(i, Math.max(3, 12 - Math.abs(i - c) * .7)); }); }
-  new ResizeObserver(() => { size(); draw(); }).observe(box); draw();
-  let acc = 0; play(canvas, renderer, dt => { acc = Math.min(acc + dt, .06); while (acc >= 1 / 120) { step(1 / 120); acc -= 1 / 120; } draw(); });
+  const o = new T.Object3D();
+  function draw() { for (const a of tiles) { o.position.copy(a.p); o.quaternion.copy(a.q); o.updateMatrix(); mesh[+a.red].setMatrixAt(a.red ? a.i - HAD : a.i, o.matrix); } mesh[0].instanceMatrix.needsUpdate = mesh[1].instanceMatrix.needsUpdate = true; renderer.render(scene, cam); }
+  function size() {
+    const w = stage.clientWidth; if (!w) return; if (first || tall !== w < 640) { plan(w < 640); if (first && !reduce) drop(); if (fired) { fired = false; fire(); } first = false; }
+    const top = (tall ? 21 + 1 : 11) * PH + .5, low = tall ? 3.6 : 3.2, h = Math.round((top + low) / (W * 1.035) * w); stage.style.height = h + 'px'; const pad = Math.min(48, (innerWidth - w) / 2), hh = h + 36, k = hh / h; canvas.style.inset = `0 ${-pad}px -36px`; canvas.style.width = w + 2 * pad + 'px'; canvas.style.height = hh + 'px'; renderer.setSize(w + 2 * pad, hh, false);
+    const tan = Math.tan(cam.fov * Math.PI / 360), D = (top + low) * k / 2 / tan, y = (top - low) / 2 - (top + low) * (k - 1) / 2; cam.aspect = (w + 2 * pad) / hh; cam.position.set(0, y + D * .17, D * .985); cam.lookAt(0, y, 0); cam.updateProjectionMatrix();
+  }
+  size(); new ResizeObserver(() => { size(); draw(); }).observe(box); draw();
+  play(canvas, renderer, dt => { acc = Math.min(acc + dt, .05); while (acc >= 1 / 60) { step(1 / 60); acc -= 1 / 60; } draw(); });
+  window.wall3d = { step, draw };
 }
 await Promise.race([document.fonts.load('400 40px "Archivo Black"', 'NEWS'), new Promise(r => setTimeout(r, 2000))]);
-bots(); balls();
+bots(); wall();
