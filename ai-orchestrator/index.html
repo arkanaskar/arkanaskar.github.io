@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Arka Naskar, AI orchestrator in London</title>
-<meta name="claude:search" content="Personal web page for Arka Naskar, an AI orchestrator in London. It shows how two AI agents run a daily news feed, with a bar chart of what the checker caught, the daily schedule, the rules and a small fact-checking game. Bold yellow, black and red poster style. Also: portfolio page, about page.">
-<meta name="description" content="Arka Naskar (say it Aurko) is an AI orchestrator in London. I run two AIs that read the news for me. One is the editor. The other is told not to trust it. Here is what it caught in 15 days.">
+<meta name="claude:search" content="Personal web page for Arka Naskar, an AI orchestrator in London. It shows how two AI agents run a daily news feed, with a bar chart of what the checker caught, the daily schedule, the rules, a Marketing Engineering project that scored 100% and a small fact-checking game. Bold yellow, black and red poster style. Also: portfolio page, about page.">
+<meta name="description" content="Arka Naskar (say it Aurko) is an AI orchestrator in London. I run two AIs that read the news for me. One is the editor. The other is told not to trust it. Here is what it caught in 15 days, plus the AI agent plan that scored 100%.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://arkanaskar.github.io/ai-orchestrator/">
 <meta property="og:title" content="Arka Naskar, AI orchestrator in London">
@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://arkanaskar.github.io/ai-orchestrator/">
 <meta property="og:image" content="https://arkanaskar.github.io/og.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfilePage","url":"https://arkanaskar.github.io/ai-orchestrator/","dateModified":"2026-12-24","mainEntity":{"@type":"Person","name":"Arka Naskar","alternateName":"Aurko","jobTitle":"AI orchestrator","url":"https://arkanaskar.github.io/","homeLocation":{"@type":"City","name":"London"},"sameAs":["https://www.linkedin.com/in/arkanaskar/","https://pronouncedaurko.substack.com/"]}}
+{"@context":"https://schema.org","@type":"ProfilePage","url":"https://arkanaskar.github.io/ai-orchestrator/","dateModified":"2026-12-25","mainEntity":{"@type":"Person","name":"Arka Naskar","alternateName":"Aurko","jobTitle":"AI orchestrator","url":"https://arkanaskar.github.io/","hasCredential":{"@type":"EducationalOccupationalCredential","name":"Marketing Engineering","credentialCategory":"certification","dateCreated":"2026-12-14","url":"https://university.tryprofound.com/diplomas/5d1f20dc-8811-4ed0-a92c-a6764a9df734","recognizedBy":{"@type":"Organization","name":"Profound University"}},"homeLocation":{"@type":"City","name":"London"},"sameAs":["https://www.linkedin.com/in/arkanaskar/","https://pronouncedaurko.substack.com/"]}}
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -37,9 +37,22 @@ a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offs
 .tabs a[aria-current]::before{content:"";position:absolute;top:0;left:50%;margin-left:-8px;border:8px solid transparent;border-top:10px solid #ff4a3d;border-bottom:0}
 header p{font-size:clamp(18px,2vw,22px);font-weight:600}
 .bars{display:flex;align-items:flex-end;gap:clamp(2px,.6vw,6px);height:190px;margin:40px 0 8px;border-bottom:5px solid var(--ink)}
-.bars i{flex:1;background:var(--ink);position:relative;font-style:normal}
+.bars i{flex:1;min-width:0;background:var(--ink);position:relative;font-style:normal}
 .bars b{position:absolute;bottom:100%;left:0;right:0;text-align:center;font-size:13px}
 .ends{display:flex;justify-content:space-between;font-size:14px;font-weight:800}
+.lead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+.lead h1{font-size:clamp(36px,5.4vw,72px);color:#fff;text-shadow:1px 1px 0 #15130f,2px 2px 0 #15130f,3px 3px 0 #15130f,4px 4px 0 #15130f,5px 5px 0 #15130f,6px 6px 0 #15130f}
+.lead h1 em{text-shadow:1px 1px 0 #7d0c0c,2px 2px 0 #7d0c0c,3px 3px 0 #7d0c0c,4px 4px 0 #7d0c0c,5px 5px 0 #7d0c0c,6px 6px 0 #7d0c0c}
+.bots{position:relative;height:clamp(340px,44vw,540px);border:0;background:radial-gradient(closest-side,#ffe04a,transparent);padding:0;touch-action:manipulation}
+.bots:hover{background:radial-gradient(closest-side,#ffe04a,transparent);color:var(--ink)}
+.bots canvas,.bars canvas{position:absolute;inset:0;width:100%;height:100%}
+.bots span{position:absolute;left:0;right:0;bottom:0}
+.bars.live{height:auto;align-items:stretch;position:relative;gap:0;border:0;margin-bottom:0;cursor:pointer}
+.bars.live i{background:none;height:auto!important}
+.bars.live b{position:static;display:block;padding-top:calc(var(--h) + 8px)}
+.bars.live::after{content:"";position:absolute;left:0;right:0;top:var(--h);border-bottom:5px solid var(--ink)}
+.no3d .bots{display:none}
+@media(max-width:860px){.lead{grid-template-columns:minmax(0,1fr)}}
 .paper{background:var(--paper)}
 .day,footer{background:var(--ink);color:var(--bg)}
 ol{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -55,18 +68,31 @@ button:hover,button.go{background:var(--ink);color:var(--bg)}
 small{font-size:14px}
 @media(max-width:760px){ol{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.bars b{font-size:11px}time{font-size:28px}}
 @media(max-width:480px){.top>span{display:none}ol{grid-template-columns:minmax(0,1fr)}}
+.n{display:block;font:400 36px/1 "Archivo Black",sans-serif;margin-bottom:10px}
+.marks{margin-bottom:44px}
+.boss{border-left:8px solid var(--red);padding-left:18px;margin:34px 0 22px;font-size:clamp(19px,2.2vw,24px)}
+.steps{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-bottom:28px}
+.steps li{padding:12px;font-weight:800}
+.steps b{display:block;color:var(--red);font:400 24px/1.1 "Archivo Black",sans-serif}
+@media(max-width:760px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <div class="top"><span>Arka Naskar</span><nav class="tabs" aria-label="Pages"><a href="https://arkanaskar.github.io/">Home</a><a href="https://arkanaskar.github.io/ai-orchestrator/" aria-current="page">AI orchestrator</a></nav></div>
 <header>
+<div class="lead"><div>
 <h1>I hired an AI to <em>not trust</em> my other AI</h1>
 <p>I'm Arka Naskar. You say it "Aurko". I stumbled upon the term "AI orchestrator", and it turns out I am one. I give AIs jobs and then stop them from marking their own homework. I don't code, but I'm learning.</p>
 <p>Most people my age tell me how they feel way behind. I used to be one of them, so I built my own "get to know" app.</p>
 <p>One AI edits it. A second one checks its work against the front pages. Between 9 and 23 December it found 89 stories the editor didn't have.</p>
-<div class="bars" role="img" aria-label="Stories the checker added in each of 29 checks from 9 to 23 December 2026. The total is 89. The most in one check was 8. Two checks added none."><i style="height:24%"><b>2</b></i><i style="height:72%"><b>6</b></i><i style="height:24%"><b>2</b></i><i style="height:72%"><b>6</b></i><i style="height:48%"><b>4</b></i><i style="height:48%"><b>4</b></i><i style="height:48%"><b>4</b></i><i style="height:48%"><b>4</b></i><i style="height:1.5%"><b>0</b></i><i style="height:36%"><b>3</b></i><i style="height:36%"><b>3</b></i><i style="height:24%"><b>2</b></i><i style="height:24%"><b>2</b></i><i style="height:12%"><b>1</b></i><i style="height:96%"><b>8</b></i><i style="height:24%"><b>2</b></i><i style="height:72%"><b>6</b></i><i style="height:36%"><b>3</b></i><i style="height:24%"><b>2</b></i><i style="height:1.5%"><b>0</b></i><i style="height:24%"><b>2</b></i><i style="height:48%"><b>4</b></i><i style="height:36%"><b>3</b></i><i style="height:12%"><b>1</b></i><i style="height:48%"><b>4</b></i><i style="height:36%"><b>3</b></i><i style="height:36%"><b>3</b></i><i style="height:24%"><b>2</b></i><i style="height:36%"><b>3</b></i></div>
+<p>I also planned an AI agent that gets me ready for founder calls. <a href="#assignment">That one scored 100%</a>.</p>
+</div>
+<button class="bots" id="bots" type="button" aria-label="Poke the two robots: the editor in black and the checker in red"><canvas aria-hidden="true"></canvas><span>The editor and the checker. Poke one.</span></button>
+</div>
+<div class="bars" id="balls" role="img" aria-label="Stories the checker added in each of 29 checks from 9 to 23 December 2026. The total is 89. The most in one check was 8. Two checks added none."><i style="height:24%"><b>2</b></i><i style="height:72%"><b>6</b></i><i style="height:24%"><b>2</b></i><i style="height:72%"><b>6</b></i><i style="height:48%"><b>4</b></i><i style="height:48%"><b>4</b></i><i style="height:48%"><b>4</b></i><i style="height:48%"><b>4</b></i><i style="height:1.5%"><b>0</b></i><i style="height:36%"><b>3</b></i><i style="height:36%"><b>3</b></i><i style="height:24%"><b>2</b></i><i style="height:24%"><b>2</b></i><i style="height:12%"><b>1</b></i><i style="height:96%"><b>8</b></i><i style="height:24%"><b>2</b></i><i style="height:72%"><b>6</b></i><i style="height:36%"><b>3</b></i><i style="height:24%"><b>2</b></i><i style="height:1.5%"><b>0</b></i><i style="height:24%"><b>2</b></i><i style="height:48%"><b>4</b></i><i style="height:36%"><b>3</b></i><i style="height:12%"><b>1</b></i><i style="height:48%"><b>4</b></i><i style="height:36%"><b>3</b></i><i style="height:36%"><b>3</b></i><i style="height:24%"><b>2</b></i><i style="height:36%"><b>3</b></i></div>
 <div class="ends"><span>9 December</span><span>23 December</span></div>
-<p style="margin-top:14px"><small>Each bar is one check. The number is how many stories the checker had to add.</small></p>
+<p style="margin-top:14px"><small>Each column is one check. Each ball is one story the checker had to add. The number is how many.</small></p>
 </header>
 
 <section class="paper">
@@ -97,6 +123,28 @@ small{font-size:14px}
 </div>
 </section>
 
+<section class="day" id="assignment">
+<h2>Two steps. Actually fourteen.</h2>
+<p>I spent 60 hours this year stalking founders on LinkedIn before first calls. So for my Marketing Engineering certification at Profound University, I planned a robot to do it. It scored 100%.</p>
+<p>In a meeting I'd call it two steps: Google them a bit, write useful notes. Cute. This is what actually happens.</p>
+<ol class="steps" aria-label="The 14 steps"><li><b>1</b> Book</li><li><b>2</b> Profile</li><li><b>3</b> Company</li><li><b>4</b> Funding</li><li><b>5</b> Team</li><li><b>6</b> Product</li><li><b>7</b> Market</li><li><b>8</b> Buyers</li><li><b>9</b> Proof</li><li><b>10</b> Rivals</li><li><b>11</b> Risks</li><li><b>12</b> Hooks</li><li><b>13</b> Sources</li><li><b>14</b> Save</li></ol>
+<ol class="marks" aria-label="Marks for each of the four criteria">
+<li><b class="n">3/3</b><b>Picking the problem.</b> I turned down two other ideas first. One was a one-off job. The other had steps I couldn't reliably remember.</li>
+<li><b class="n">3/3</b><b>Breaking it down.</b> Two steps on the surface, fourteen underneath. That's the list above.</li>
+<li><b class="n">3/3</b><b>Planning the agent.</b> What it does, what it's not allowed to do and where it could go wrong.</li>
+<li><b class="n">3/3</b><b>Explaining it.</b> Including a 30 second version for the boss.</li>
+</ol>
+<div class="two">
+<div><h3>The sneaky bits nobody counts</h3><p>Checking dates. Working out which of two people with the same name is the right one. Converting currencies. Spotting claims that got copied from somewhere else.</p></div>
+<div><h3>Rules or judgement</h3><p>Fetching profiles and saving sources are rules. Picking what matters, spotting weird gaps and choosing how to open the call are judgement.</p></div>
+<div><h3>The robot plan</h3><p>A call gets booked. A research agent does the digging. The sources get checked. A brief lands. I edit it. Then it all gets saved, so I never start from scratch again.</p></div>
+<div><h3>Four traps, four fixes</h3><p><b>Made-up facts:</b> show the source.<br><b>Old information:</b> stamp the date.<br><b>Generic mush:</b> write a clear brief.<br><b>Memory soup:</b> save it in proper fields.</p></div>
+</div>
+<p class="boss"><b>The 30 second version for the boss:</b> the digging is done before I sit down, every number shows where it came from, and everything I learn is kept. The tenth company starts with what I learned from the first nine.</p>
+<p>The examiner also said my delivery was "a bit rough and hard to follow in places". Fair. I'm a journalist, not a newsreader.</p>
+<p><small>Marketing Engineering certification, Profound University, 14 December 2026. <a href="https://university.tryprofound.com/diplomas/5d1f20dc-8811-4ed0-a92c-a6764a9df734">See the diploma</a>.</small></p>
+</section>
+
 <section class="game">
 <h2>Do my job for a minute</h2>
 <p>An AI brings you a story. You decide what it's worth. These four are made up. The rules are the real ones.</p>
@@ -125,7 +173,7 @@ small{font-size:14px}
 <h2>Got a job for me and the robots?</h2>
 <p><a href="https://www.linkedin.com/in/arkanaskar/">Message me on LinkedIn</a>.</p>
 <p>I know a lot of people are not reading this. But they will someday.</p>
-<small>Numbers are from the checker's own reports, 9 to 23 December 2026. Page updated 24 December 2026.</small>
+<small>Numbers are from the checker's own reports, 9 to 23 December 2026. Page updated 25 December 2026.</small>
 </footer>
 <script>
 {
@@ -147,6 +195,9 @@ const end=()=>{const b=el('div','','btns'),k=el('button','Go again','go');k.type
 box.replaceChildren(el('h3',right+' out of 4'),el('p',right===4?"You're hired. The pay is a meal deal.":right>1?"Not bad. The checker would still like a word.":"You'd have made the pigeon mayor."),b);k.focus()};
 ask();
 }
+</script>
+<script type="module">
+import("../js/orchestrator.js").catch(() => document.documentElement.classList.add("no3d"));
 </script>
 </body>
 </html>
