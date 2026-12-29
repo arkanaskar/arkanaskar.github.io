@@ -7,27 +7,27 @@ const posts = rows.map(a => ({ a, href: a.href, no: a.querySelector('i').textCon
 
 const renderer = makeRenderer(canvas), scene = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, 1, 60);
 scene.environment = studio(renderer); scene.environmentIntensity = .7;
-sun(scene, { x: -4, y: 7, z: 10, power: 2.5, area: 5 }).color.set(0xffffff); scene.add(new T.HemisphereLight(0xffffff, 0xf4efe8, 1.35));
-const wall = new T.Mesh(new T.PlaneGeometry(40, 30), new T.ShadowMaterial({ color: 0x3a0000, opacity: .26 })); wall.position.z = -1.1; wall.receiveShadow = true; scene.add(wall);
+sun(scene, { x: -4, y: 7, z: 10, power: 2.5, area: 5 }).color.set(0xffffff); scene.add(new T.HemisphereLight(0xffffff, 0xe8e6f0, 1.35));
+const wall = new T.Mesh(new T.PlaneGeometry(40, 30), new T.ShadowMaterial({ color: 0x000000, opacity: .4 })); wall.position.z = -1.1; wall.receiveShadow = true; scene.add(wall);
 
-const PW = 2.7, PH = 3.6, FILL = [['#f6c90e', '#15130f'], ['#d71920', '#fffdf6'], ['#073b26', '#f6c90e'], ['#15130f', '#f6c90e']];
+const PW = 2.7, PH = 3.6, FILL = [['#5b4b8a', '#f3f1f8'], ['#1d1d22', '#f3f1f8'], ['#3f5a48', '#eef3ee'], ['#b9b3cc', '#1d1d22']];
 function wrap(g, text, w) { const out = []; let l = ''; for (const word of text.split(' ')) { const t = l ? l + ' ' + word : word; if (g.measureText(t).width > w && l) { out.push(l); l = word; } else l = t; } out.push(l); return out; }
 const page = (p, i) => drawTex(720, 960, (g, w) => {
-  g.fillStyle = '#fffdf6'; g.fillRect(0, 0, w, 960);
-  g.fillStyle = '#ff3b2f'; g.fillRect(0, 0, w, 138); g.fillStyle = '#073b26'; g.textBaseline = 'alphabetic'; g.textAlign = 'center';
-  let f = 110; do g.font = `400 ${f--}px Anton,Impact,sans-serif`; while (g.measureText('PRONOUNCED AURKO').width > w - 70); g.fillText('PRONOUNCED AURKO', w / 2, 112);
-  g.fillStyle = '#15130f'; g.font = '800 24px Archivo,sans-serif'; g.textAlign = 'left'; g.fillText(/\d/.test(p.no) ? 'ISSUE ' + p.no : p.no.toUpperCase(), 36, 178); g.textAlign = 'right'; g.fillText(p.date.toUpperCase(), w - 36, 178); g.fillRect(36, 194, w - 72, 5);
-  g.textAlign = 'left'; let size = 104, L; do { g.font = `400 ${size -= 2}px Anton,Impact,sans-serif`; L = wrap(g, p.title, w - 72); } while (L.length * size * 1.08 > 330 || L.some(l => g.measureText(l).width > w - 72));
+  g.fillStyle = '#fbfbfd'; g.fillRect(0, 0, w, 960);
+  g.fillStyle = '#1d1d22'; g.textBaseline = 'alphabetic'; g.textAlign = 'left';
+  let f = 90; do g.font = `600 ${f--}px "Inter Tight",sans-serif`; while (g.measureText('Pronounced Aurko').width > w - 72); g.fillText('Pronounced Aurko', 34, 112);
+  g.fillStyle = '#1d1d22'; g.font = '500 24px "Inter Tight",sans-serif'; g.textAlign = 'left'; g.fillText(/\d/.test(p.no) ? 'Issue ' + p.no : p.no, 36, 178); g.textAlign = 'right'; g.fillText(p.date, w - 36, 178); g.fillRect(36, 194, w - 72, 2);
+  g.textAlign = 'left'; let size = 92, L; do { g.font = `600 ${size -= 2}px "Inter Tight",sans-serif`; L = wrap(g, p.title, w - 72); } while (L.length * size * 1.08 > 330 || L.some(l => g.measureText(l).width > w - 72));
   let y = 212; for (const l of L) { y += size * 1.08; g.fillText(l, 36, y); } y += 34;
   /* picture block: the issue number over a halftone */
   const [bg, fg] = FILL[i % 4], bh = 900 - y; g.fillStyle = bg; g.fillRect(36, y, 380, bh); g.save(); g.beginPath(); g.rect(36, y, 380, bh); g.clip(); g.fillStyle = fg; g.globalAlpha = .22;
   for (let a = 0; a < 24; a++) for (let b = 0; b < 40; b++) { g.beginPath(); g.arc(44 + a * 17, y + 8 + b * 17, 1 + b * .3, 0, 7); g.fill(); } g.globalAlpha = 1;
-  let n = Math.min(330, bh * 1.05); do g.font = `400 ${n -= 4}px Anton,Impact,sans-serif`; while (g.measureText(p.no).width > 330); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.no, 226, y + bh / 2 + n * .04); g.restore();
-  g.fillStyle = '#15130f'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.font = '700 27px Archivo,sans-serif'; let t = y + 24; for (const l of wrap(g, p.sub, 244)) { if (t > 890) break; g.fillText(l, 440, t); t += 34; }
-  g.fillStyle = '#b9b4a6'; for (t += 2; t < 896; t += 20) g.fillRect(440, t, 244 - (t * 7 % 60), 7);
+  let n = Math.min(330, bh * 1.05); do g.font = `900 ${n -= 4}px Doto,monospace`; while (g.measureText(p.no).width > 330); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.no, 226, y + bh / 2 + n * .04); g.restore();
+  g.fillStyle = '#1d1d22'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.font = '500 26px "Inter Tight",sans-serif'; let t = y + 24; for (const l of wrap(g, p.sub, 244)) { if (t > 890) break; g.fillText(l, 440, t); t += 34; }
+  g.fillStyle = '#d5d4dc'; for (t += 2; t < 896; t += 20) g.fillRect(440, t, 244 - (t * 7 % 60), 7);
 });
 
-const backM = new T.MeshStandardMaterial({ color: 0xf1efe9, roughness: .85, side: T.BackSide });
+const backM = new T.MeshStandardMaterial({ color: 0xe6e5ec, roughness: .85, side: T.BackSide });
 const papers = posts.map((p, i) => {
   const geo = new T.PlaneGeometry(PW, PH, 14, 18), g = new T.Group(), m = new T.Mesh(geo, new T.MeshStandardMaterial({ roughness: .72, envMapIntensity: .6 })), b = new T.Mesh(geo, backM);
   m.castShadow = m.receiveShadow = true; m.material.shadowSide = T.DoubleSide; g.add(m, b); scene.add(g);
@@ -71,7 +71,7 @@ function tick(dt) {
 }
 function still() { const f = renderer.render; renderer.render = () => {}; for (let i = 0; i < 180; i++) tick(1 / 60); renderer.render = f; tick(.001); }
 function size() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; far = Math.max(.35, Math.min(1, cam.aspect * .95)); cam.position.set(0, 0, 12.6 / Math.min(1, cam.aspect * 1.1)); cam.lookAt(0, -.05, 0); cam.position.y -= .28; ; cam.updateProjectionMatrix(); }
-await Promise.race([Promise.all(['400 40px Anton', '700 30px Archivo'].map(f => document.fonts.load(f, 'Aa'))), new Promise(r => setTimeout(r, 2500))]);
+await Promise.race([Promise.all(['600 40px "Inter Tight"', '500 26px "Inter Tight"', '900 90px Doto'].map(f => document.fonts.load(f, 'Aa'))), new Promise(r => setTimeout(r, 2500))]);
 papers.forEach((p, i) => { p.g.children[0].material.map = page(posts[i], i); });
 size(); mark(); if (reduce) still(); else tick(.001);
 new ResizeObserver(() => { size(); if (reduce) still(); }).observe(stage);

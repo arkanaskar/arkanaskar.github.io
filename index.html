@@ -1,403 +1,135 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arka Naskar</title>
-<meta name="description" content="Arka Naskar. Generalist in London. Humble with you, delusional with myself. Growth, PR, events and AI tools. Down 26 kg in 4 months.">
+<meta name="claude:search" content="Personal website of Arka Naskar in London. A calm winter landscape with a lake that ripples when touched, then work, results, a newsletter and contact details. Grey, green and violet. Also: portfolio, about page.">
+<meta name="description" content="Arka Naskar (say it Aurko), London. I get first customers by hand, get companies found and build what's missing with AI.">
+<link rel="canonical" href="https://arkanaskar.github.io/">
 <meta property="og:title" content="Arka Naskar">
-<meta property="og:description" content="Humble with you. Delusional with myself. Generalist in London who goes and gets the yes.">
+<meta property="og:description" content="Give me the hard part.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://arkanaskar.github.io/">
 <meta property="og:image" content="https://arkanaskar.github.io/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="ARKA in solid red 3D letters on a yellow chessboard, with a black chess pawn, dice, baubles and a row of playing cards">
+<meta property="og:image:alt" content="A small tortoise on a snowy shore, facing a mountain across a still lake">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://arkanaskar.github.io/og.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#1c1a29">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 <style>
-:root{--bg:#f6c90e;--ink:#111;--red:#d62828;--paper:#fff8dc;--green:#2f9e44}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:18px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(44px,6.5vw,96px) max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-h1,h2,h3{font-family:"Archivo Black",sans-serif;font-weight:400;line-height:.95;margin:0;text-transform:uppercase;letter-spacing:-.01em}
-h1{font-size:clamp(46px,8.5vw,112px)}
-h1 em,h2 em{font-style:normal;color:var(--red)}
-h2{font-size:clamp(36px,6vw,72px);margin-bottom:14px}
-h3{font-size:clamp(22px,2.6vw,30px);line-height:1.05}
-p{margin:0}
-.sub{font-weight:600;font-size:clamp(17px,1.8vw,21px);max-width:46ch;margin-bottom:34px;opacity:.85}
-.dark{background:var(--ink);color:var(--bg)}
-figure{margin:0;border:5px solid var(--ink);box-shadow:10px 10px 0 var(--red);background:var(--ink);position:relative}
-figure img{display:block;width:100%;height:100%;object-fit:cover}
-.dark figure{border-color:var(--bg)}
-.btn{display:inline-flex;align-items:center;min-height:58px;padding:0 28px;background:var(--red);color:#fff;font:800 16px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.05em;text-decoration:none;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transition:transform .1s,box-shadow .1s;cursor:pointer}
-.btn:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--ink)}
-.btn:focus-visible{outline:3px solid var(--red);outline-offset:4px}
-.btn.ghost{background:transparent;color:var(--ink)}
-.dark .btn{border-color:var(--bg);box-shadow:6px 6px 0 var(--bg)}
-.dark .btn.ghost{color:var(--bg)}
-.ctas{display:flex;flex-wrap:wrap;gap:16px}
-.tag{display:inline-block;background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;margin-bottom:14px}
-.dark .tag{background:var(--bg);color:var(--ink)}
-
-/* top bar */
-.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 24px;padding:0 max(5vw,16px);background:var(--ink);color:var(--bg);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-.top span{padding:16px 0}
-.top span:nth-child(2){opacity:.6}
-.top a{color:inherit;text-decoration:none}
-.top a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.tabs{display:flex;gap:26px}
-.tabs a{position:relative;padding:18px 0 14px;opacity:.7}
-.tabs a:hover,.tabs a[aria-current]{opacity:1}
-.tabs a[aria-current]::before{content:"";position:absolute;top:0;left:50%;margin-left:-8px;border:8px solid transparent;border-top:10px solid #ff4a3d;border-bottom:0}
-
-/* 3D hero */
-.pin{height:300vh;height:300svh;position:relative}
-html{scroll-padding-top:52px}
-.top{position:sticky;top:0;z-index:10;height:52px;flex-wrap:nowrap}
-@media(max-width:560px){.top{letter-spacing:.03em;gap:12px}.top span:nth-child(3){display:none}.top span{padding:0}.tabs{flex-basis:auto;gap:18px}}
-.trick{position:sticky;top:52px;height:calc(100vh - 52px);height:calc(100svh - 52px);min-height:540px;display:grid;justify-items:center;overflow:hidden;padding:0 max(4vw,14px);background:var(--bg);color:var(--ink);isolation:isolate;user-select:none;-webkit-user-select:none;touch-action:pan-y}
-.trick::before{content:"";position:absolute;inset:-30%;z-index:-1;background:repeating-conic-gradient(from 3deg at 50% 46%,#ffdd3c 0 7.5deg,#f6c90e 7.5deg 15deg);-webkit-mask:radial-gradient(closest-side,#000 25%,transparent 95%);mask:radial-gradient(closest-side,#000 25%,transparent 95%);animation:turn 160s linear infinite}
-@keyframes turn{to{transform:rotate(1turn)}}
-.trick canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.trick #piece{z-index:1}
-.trick #ink{z-index:3;transition:opacity 1.3s ease}
-.trick.grabbing{cursor:grabbing}
-.trick.arm{cursor:crosshair;touch-action:none}
-.tin{position:relative;z-index:2;width:100%;height:100%;text-align:center;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto auto;justify-items:center;gap:clamp(8px,1.5vh,16px);padding:18px 0 clamp(18px,4vh,40px)}
-.kick{margin:0;font:800 15px Archivo,sans-serif}
-.name{align-self:end;display:grid;place-items:center;width:min(87vw,1080px);height:min(31vh,87vw/2.36);height:min(31svh,87vw/2.36);font:400 min(31vh,40vw)/.9 Anton,"Archivo Black",Impact,sans-serif;color:var(--red)}
-.live .name span{visibility:hidden}
-.table{width:min(100%,900px);height:clamp(84px,17vh,158px);margin-top:clamp(4px,1.5vh,18px)}
-.say{margin:0;font:800 clamp(18px,2.2vw,24px)/1.25 Archivo,sans-serif;max-width:64ch;min-height:1.25em;display:grid;align-items:end}
-@media(max-width:700px){.say{min-height:3.75em;max-width:30ch}}
-.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;min-height:50px}
-.tb{min-height:50px;padding:0 26px;border:3px solid var(--ink);background:var(--ink);color:var(--bg);font:800 15px Archivo,sans-serif;border-radius:999px;cursor:pointer;box-shadow:0 6px 0 #a87c00;transition:transform .12s,box-shadow .12s,background .2s;touch-action:none}
-.tb:hover{transform:translateY(2px);box-shadow:0 4px 0 #a87c00}
-.tb:focus-visible{outline:3px solid var(--red);outline-offset:4px}
-.tb.ghost{background:#fff;color:var(--ink)}
-.tb.hold{background:var(--red);border-color:var(--ink);color:#fff;transform:translateY(6px) scale(calc(1 - var(--k,0)*.05));box-shadow:none}
-.why{position:absolute;bottom:clamp(140px,21vh,176px);width:min(92vw,56ch);margin:0;font-size:16px;line-height:1.5;font-weight:600;background:#fff;border:4px solid var(--ink);padding:12px 16px}
-.trick .cap{position:absolute;left:max(4vw,16px);bottom:22px;z-index:2;margin:0;font:800 15px Archivo,sans-serif;transition:opacity .18s}
-.trick .cap.swap{opacity:0}
-.trick .steps{position:absolute;right:max(4vw,16px);bottom:22px;z-index:2;display:flex;gap:14px;font:800 14px Archivo,sans-serif}
-.trick .steps b{opacity:.55;padding-bottom:3px;border-bottom:3px solid transparent}
-.trick .steps b.on{opacity:1;border-color:var(--red)}
-.no3d .table,.no3d .acts,.no3d .say,.no3d canvas,.no3d #cap,.no3d .trick .steps{display:none}
-.no3d .pin{height:auto}
-@media(max-width:900px){.trick .steps{display:none}.trick .cap{left:0;right:0;text-align:center;font-size:14px;bottom:14px}.tin{padding-bottom:48px}}
-.trick.shake .tin,.trick.shake #piece{animation:shk .24s linear}
-@keyframes shk{25%{transform:translate(7px,-4px)}50%{transform:translate(-7px,4px)}75%{transform:translate(4px,2px)}}
-@media(prefers-reduced-motion:reduce){.trick::before,.trick.shake .tin{animation:none}.pin{height:200vh}}
-
-.hero h1{margin-bottom:26px;color:#fff;text-shadow:1px 1px 0 #15130f,2px 2px 0 #15130f,3px 3px 0 #15130f,4px 4px 0 #15130f,5px 5px 0 #15130f,6px 6px 0 #15130f,7px 7px 0 #15130f}
-.hero h1 em{text-shadow:1px 1px 0 #7d0c0c,2px 2px 0 #7d0c0c,3px 3px 0 #7d0c0c,4px 4px 0 #7d0c0c,5px 5px 0 #7d0c0c,6px 6px 0 #7d0c0c,7px 7px 0 #7d0c0c}
-.hero .lede{font-size:clamp(20px,2.2vw,26px);font-weight:600;max-width:36ch;margin-bottom:14px}
-.hero .skills{font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:15px;margin-bottom:32px}
-.hero .skills mark{background:var(--ink);color:var(--bg);padding:2px 8px;line-height:1.9;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-
-/* ticker */
-.ticker{background:var(--red);color:#fff;border-block:5px solid var(--ink);overflow:hidden;white-space:nowrap}
-.ticker div{display:inline-block;padding:16px 0;font-family:"Archivo Black",sans-serif;font-size:clamp(18px,2.2vw,26px);text-transform:uppercase;animation:run 36s linear infinite}
-.ticker span{margin:0 22px}
-@keyframes run{to{transform:translateX(-50%)}}
-
-/* meme pieces */
-.cap-top,.cap-bot{position:absolute;left:0;right:0;text-align:center;font-family:Impact,Anton,"Archivo Black",sans-serif;text-transform:uppercase;color:#fff;font-size:clamp(20px,2.6vw,34px);line-height:1.05;padding:10px 12px;letter-spacing:.02em;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-shadow:2px 2px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000}
-.cap-top{top:0}.cap-bot{bottom:0}
-.nobody{background:#fff;color:#111;border:5px solid var(--ink);box-shadow:10px 10px 0 var(--red);padding:clamp(22px,3vw,36px);font-size:clamp(20px,2.4vw,28px);font-weight:600;max-width:760px}
-.nobody p{margin:0 0 12px}
-.nobody .who{font-weight:800}
-.nobody .act{font-style:italic}
-.nobody small{display:block;margin-top:18px;font-size:15px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--red)}
-.ev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:5px solid var(--ink);box-shadow:10px 10px 0 var(--red);background:#fff}
-.ev div{padding:22px}
-.ev div+div{border-left:5px solid var(--ink);background:var(--paper)}
-.ev b{display:block;font-family:Impact,Anton,"Archivo Black",sans-serif;font-weight:400;font-size:28px;text-transform:uppercase;margin-bottom:8px}
-.brain{display:grid;gap:0;border:5px solid var(--ink);box-shadow:10px 10px 0 var(--red);background:#fff}
-.brain div{display:grid;grid-template-columns:minmax(0,1fr) 92px;align-items:center;border-top:4px solid var(--ink);font-weight:700}
-.brain div:first-child{border-top:0}
-.brain p{padding:14px 18px}
-.brain i{font-style:normal;height:100%;display:grid;place-items:center;font-size:34px;border-left:4px solid var(--ink)}
-.brain div:nth-child(1) i{background:#ddd}
-.brain div:nth-child(2) i{background:#ffe066}
-.brain div:nth-child(3) i{background:#ff922b}
-.brain div:nth-child(4) i{background:var(--red);color:#fff}
-.brain div:nth-child(4) p{background:var(--ink);color:var(--bg)}
-
-/* receipts */
-.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(30px,4vw,52px) 0;border-top:5px solid var(--ink)}
-.case h3{margin-bottom:18px}
-.steps{display:grid;gap:12px}
-.steps p{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;font-weight:600}
-.steps p i{font-style:normal;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.08em;padding-top:4px}
-.steps p.win{color:var(--red);font-weight:800}
-.meme-pic{aspect-ratio:4/5;transform:rotate(-1.5deg)}
-.stamp{display:inline-block;border:5px solid var(--red);color:var(--red);padding:8px 16px;transform:rotate(-6deg);font-family:"Archivo Black",sans-serif;text-transform:uppercase;font-size:clamp(18px,2vw,22px);line-height:1.1;margin-top:18px;background:var(--paper)}
-.also{border-top:5px solid var(--ink);padding-top:20px;font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:.04em}
-
-/* 3D sticker pit */
-.pile{position:relative;height:clamp(420px,50vw,560px);border:5px solid var(--bg);background:radial-gradient(90% 80% at 50% 20%,#e23a2e,#a81414 70%,#7d0c0c);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
-.pile:active{cursor:grabbing}
-.pile canvas{display:block;position:absolute;inset:0;width:100%;height:100%}
-.no3d .pile{display:none}
-.pile-note{margin-top:16px;font-weight:600;opacity:.8}
-
-/* projects */
-.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start;margin-top:clamp(28px,4vw,48px)}
-.mini{background:var(--paper);border:5px solid var(--ink);box-shadow:8px 8px 0 var(--red);padding:22px}
-.mini figure{box-shadow:none;border-width:3px;aspect-ratio:16/9;margin-bottom:16px}
-.mini b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;line-height:1.1;margin-bottom:8px}
-.mini p{font-size:16px}
-.mini .joke{margin-top:12px;padding-top:12px;border-top:3px dashed var(--ink);font-weight:700;font-style:italic}
-.case figure.deck{aspect-ratio:1100/618;transform:rotate(-1deg)}
-.case .joke{margin-top:16px;font-weight:700;font-style:italic;background:#fff;border:4px solid var(--ink);padding:12px 14px;max-width:46ch}
-
-/* writing */
-.papers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
-.paper{color:inherit;text-decoration:none;display:block}
-.paper figure{aspect-ratio:706/1100;margin-bottom:22px;transition:transform .15s}
-.paper:nth-child(1) figure{transform:rotate(-1.5deg)}
-.paper:nth-child(2) figure{transform:rotate(1.5deg)}
-.paper:hover figure{transform:rotate(0) scale(1.01)}
-.paper b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:clamp(20px,2.2vw,26px);line-height:1.15}
-
-/* newsletter */
-.news{background:var(--red);color:#fff;overflow:hidden}
-.news h2{text-shadow:1px 1px 0 #15130f,2px 2px 0 #15130f,3px 3px 0 #15130f,4px 4px 0 #15130f,5px 5px 0 #15130f,6px 6px 0 #15130f}
-.news h2 em{color:var(--bg)}
-.news .sub{opacity:1}
-.stand{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center;margin-bottom:36px}
-.papers3d{position:relative;display:block;height:clamp(440px,50vw,620px);margin-left:-3vw;color:#fff;font-weight:800;font-size:15px;text-align:center;text-decoration:none;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1100px;padding:0;background:#544d6e url(foot.jpg) 62% 50%/cover;color:#fff;overflow:hidden}
+.scene{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s;touch-action:pan-y}
+.scene.on{opacity:1}
+.no3d .scene{display:none}
+.hero::after,.close::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 75% at 0 12%,rgba(28,26,41,.72),rgba(28,26,41,.38) 45%,transparent 75%);pointer-events:none}
+.hero .wrap,.close .wrap{z-index:1}
+.hero .wrap{position:relative;pointer-events:none;padding-top:clamp(92px,13vh,140px)}
+.hero a{pointer-events:auto}
+.hero h1{max-width:9ch}
+.hero p{font-size:clamp(18px,1.7vw,22px);line-height:1.42;max-width:33ch;margin-top:20px;color:#efecf6}
+.hero .btns{margin-top:24px}
+.say{font-size:clamp(29px,4.3vw,54px);line-height:1.14;letter-spacing:-.028em;font-weight:500;max-width:22ch;text-wrap:balance}
+.say span{color:#8b8997}
+.stand{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;margin-top:30px}
+.news{background:var(--night);color:#fff;border-radius:clamp(32px,5vw,64px);margin-inline:clamp(0px,1.4vw,20px);overflow:hidden}
+.news .lead{color:#b5b2c2}
+.papers3d{position:relative;display:block;height:clamp(460px,48vw,600px);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;text-align:center;font-size:15px;color:#b5b2c2;text-decoration:none}
 .papers3d:active{cursor:grabbing}
 .papers3d[hidden],.no3d .papers3d{display:none}
-.papers3d canvas{position:absolute;inset:-50px -60px;width:calc(100% + 120px);height:calc(100% + 100px)}
-.papers3d span{z-index:1;position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:max-content;max-width:100%;background:var(--ink);padding:7px 14px;border-radius:99px}
-.papers3d:focus-visible,.issues a:focus-visible{outline:3px solid var(--bg);outline-offset:3px}
-.issues{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.issues a{display:grid;grid-template-columns:74px minmax(0,1fr);background:#fff;color:var(--ink);border:4px solid var(--ink);text-decoration:none;transition:transform .18s cubic-bezier(.3,1.6,.5,1),background .15s,box-shadow .18s}
-.issues a.on,.issues a:hover{background:var(--bg);transform:translate(-6px,-3px);box-shadow:7px 7px 0 var(--ink)}
-.issues i{display:grid;place-items:center;background:var(--ink);color:var(--bg);font:400 34px/1 Anton,Impact,sans-serif}
-.issues li:first-child i{font-size:25px}
-.issues a>span{padding:10px 14px}
-.issues b{display:block;font:400 19px/1.15 "Archivo Black",sans-serif}
-.issues .d{display:block;font-size:15px;line-height:1.35;margin:4px 0}
-.issues time{font-size:14px;font-weight:800}
-.news .btn{background:var(--bg);color:var(--ink)}
-.news .btn.ghost{background:#fff}
-@media(max-width:820px){.stand{grid-template-columns:minmax(0,1fr)}.papers3d{margin:0;height:480px}.issues .d{display:none}}
-@media(prefers-reduced-motion:reduce){.issues a{transition:none}}
-
-/* learning bars */
-.bars{display:grid;gap:16px;max-width:760px}
-.bar b{display:flex;justify-content:space-between;gap:12px;font-weight:800;text-transform:uppercase;font-size:15px;letter-spacing:.04em;margin-bottom:6px}
-.bar b span{opacity:.7;font-weight:600;text-transform:none;letter-spacing:0}
-.bar div{height:26px;border:4px solid var(--ink);background:#fff;position:relative;overflow:hidden}
-.bar div i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(45deg,var(--red) 0 14px,#b31f1f 14px 28px)}
-.bar.inf div i{width:100%;animation:slide 1.2s linear infinite;background-size:40px 40px}
-@keyframes slide{to{background-position:40px 0}}
-
-/* taiwan */
-.tw{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,4vw,48px);align-items:center}
-.tw .ntu{aspect-ratio:3/4;transform:rotate(-1.5deg)}
-.notes figure{transform:rotate(1deg)}
-.score{font-family:"Archivo Black",sans-serif;font-size:clamp(20px,2.4vw,28px);line-height:1.25;margin-top:26px;text-transform:uppercase}
-.score span{color:var(--paper)}
-.quote{margin-top:14px;font-weight:600;max-width:46ch;opacity:.9}
-
-.loves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:clamp(32px,4vw,56px);align-items:start}
-.loves h3{grid-column:1/-1;font-size:clamp(28px,3.4vw,44px)}
-.love{background:var(--paper);color:var(--ink);border:5px solid var(--bg);padding:16px}
-.love figure{aspect-ratio:1/1;border-width:3px;box-shadow:none;margin-bottom:14px}
-.love b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;text-transform:uppercase;font-size:22px;margin-bottom:6px}
-.love p{font-size:16px;font-weight:600}
-.love .bowl{aspect-ratio:1/1;display:grid;place-items:center;font-size:clamp(80px,12vw,150px);background:var(--bg);border:3px solid var(--ink);margin-bottom:14px}
-.life{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:720px}
-.life figure{aspect-ratio:3/4}
-.life figure:nth-child(odd){transform:rotate(-1deg)}
-.life figure:nth-child(even){transform:rotate(1deg)}
-.cap{margin-top:20px;font-weight:600;max-width:60ch}
-
-.end h2{font-size:clamp(44px,6.6vw,92px);max-width:12ch}
-.end p{font-size:clamp(18px,2vw,22px);margin:24px 0 34px;max-width:44ch;opacity:.9}
-.end{overflow:hidden}
-.end .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr auto;column-gap:32px}
-.end .wrap>*{grid-column:1}
-.end h2{align-self:end}
-.wok{grid-area:1/2/5/3!important;position:relative;background:none;border:0;padding:0;color:inherit;font:800 15px Archivo,sans-serif;cursor:pointer;height:540px;align-self:center;touch-action:manipulation}
-.wok canvas{position:absolute;inset:-70px -30px 10px;width:calc(100% + 60px);height:calc(100% + 60px);pointer-events:none}
-.wok span{position:absolute;left:0;right:0;bottom:0}
-.wok:focus-visible{outline:3px solid var(--bg);outline-offset:4px}
-.no3d .wok{display:none}
-@media(max-width:820px){.end .wrap{display:block}.wok{width:100%;height:400px;margin-top:30px}}
-.small{margin-top:44px;font-size:15px;opacity:.7}
-
-/* tilt */
-.t3{--rx:0deg;--ry:0deg;--px:10px;--py:10px;position:relative;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) rotate(var(--rz,0deg));box-shadow:var(--px) var(--py) 0 var(--red)}
-.dark .t3{box-shadow:var(--px) var(--py) 0 var(--red)}
-.meme-pic.t3,.tw .ntu.t3{--rz:-1.5deg}.case figure.deck.t3{--rz:-1deg}.notes figure.t3,.life figure.t3:nth-child(even){--rz:1deg}.life figure.t3:nth-child(odd){--rz:-1deg}
-.papers .paper:nth-child(1) figure.t3{--rz:-1.5deg;transition:none;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) rotate(var(--rz))}
-.papers .paper:nth-child(2) figure.t3{--rz:1.5deg;transition:none;transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) rotate(var(--rz))}
-.meme-pic.t3,.tw .ntu.t3,.notes figure.t3,.life figure.t3:nth-child(n),.case figure.deck.t3{transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) rotate(var(--rz))}
-.shine{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--sx,50%) var(--sy,50%),rgba(255,255,255,.5),transparent 45%)}
-.hot>.shine{opacity:1}
-@media(max-width:820px){
-  .case,.papers,.tw{grid-template-columns:minmax(0,1fr)}
-  .more{grid-template-columns:minmax(0,1fr)}
-  .steps p{grid-template-columns:minmax(0,1fr);gap:2px}
-  .ev{grid-template-columns:minmax(0,1fr)}
-  .ev div+div{border-left:0;border-top:5px solid var(--ink)}
-  .loves{grid-template-columns:minmax(0,1fr)}
-  .top span:nth-child(2){display:none}
-}
-@media(prefers-reduced-motion:reduce){figure,.stamp,.meme-pic{transform:none!important}.btn{transition:none}.ticker div,.bar.inf div i{animation:none}}
+.no3d .stand{grid-template-columns:minmax(0,1fr)}
+.papers3d canvas{position:absolute;inset:-50px -60px -50px -100px;width:calc(100% + 160px);height:calc(100% + 100px)}
+.papers3d span{position:absolute;left:0;right:0;bottom:0}
+.issues{list-style:none;margin:0;padding:0}
+.issues a{display:grid;grid-template-columns:62px minmax(0,1fr);gap:14px;padding:15px 16px;border-radius:20px;text-decoration:none;transition:background .3s}
+.issues a.on,.issues a:hover{background:#292733}
+.issues i{font:900 34px/1 Doto,monospace;letter-spacing:-.05em;color:var(--lilac)}
+.issues li:first-child i{font-size:18px;padding-top:4px}
+.issues b{display:block;font-weight:500;font-size:18px;line-height:1.3}
+.issues .d{display:none}
+.issues time{font-size:15px;color:#a5a2b3}
+.press{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(28px,4vw,48px)}
+.press a{text-decoration:none;font-weight:500;font-size:20px;line-height:1.3}
+.press span{display:block;height:clamp(240px,32vw,400px);overflow:hidden;border-radius:26px;background:#fff;margin-bottom:16px}
+.press img{width:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.press a:hover img{transform:scale(1.03)}
+.press small{display:block;font-size:15px;color:var(--soft);font-weight:400;margin-top:4px}
+.close{position:relative;min-height:100vh;min-height:100svh;background:#7d7596 url(summit.jpg) 60% 50%/cover;color:#fff;overflow:hidden;display:flex;flex-direction:column;padding:0}
+.close .wrap{position:relative;width:100%;pointer-events:none;padding-top:clamp(84px,13vh,140px);flex:1;display:flex;flex-direction:column}
+.close a{pointer-events:auto}
+.close h2{font-size:clamp(46px,7vw,96px)}
+.close p{font-size:clamp(18px,1.7vw,22px);line-height:1.42;margin-top:18px;max-width:34ch}
+.close .foot{margin-top:auto;padding-block:20px;color:#fff}
+.close .foot span{background:rgba(23,22,29,.62);padding:7px 16px;border-radius:99px}
+@media(max-width:820px){.stand{grid-template-columns:minmax(0,1fr)}.papers3d{height:480px}.press{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
+<nav class="nav" aria-label="Main"><a href="https://arkanaskar.github.io/" aria-current="page">Arka Naskar</a><a class="wide" href="#work">Work</a><a class="wide" href="#newsletter">Newsletter</a><a href="https://arkanaskar.github.io/ai-orchestrator/">AI orchestrator</a><a href="#talk">Contact</a></nav>
 
-<div class="top"><span>Arka Naskar</span><span>Pronounced "Aurko"</span><span>London</span><nav class="tabs" aria-label="Pages"><a href="https://arkanaskar.github.io/" aria-current="page">Home</a><a href="https://arkanaskar.github.io/ai-orchestrator/">AI orchestrator</a></nav></div>
-
-<div class="pin" id="pin">
-<section class="trick" id="trick" aria-label="A card trick. Pick a card, remember it, and Arka makes it disappear.">
-  <canvas id="piece" aria-hidden="true"></canvas>
-  <canvas id="ink" aria-hidden="true"></canvas>
-  <p class="cap" id="cap" aria-live="polite">Pawn. Everyone starts here. Scroll.</p>
-  <div class="steps" id="steps" aria-hidden="true"><b class="on">Pawn</b><b>Knight</b><b>Queen</b><b>King</b></div>
-  <div class="tin">
-    <p class="kick">Before the CV, a small trick.</p>
-    <div class="name" aria-hidden="true"><span>ARKA</span></div>
-    <div class="table" id="table" role="img" aria-label="Six playing cards"></div>
-    <p class="say" id="say" aria-live="polite">Pick a card. Don't click it. Just remember it.</p>
-    <div class="acts"><button class="tb" id="go" type="button">Got it</button><button class="tb ghost" id="how" type="button" hidden>How?</button></div>
-    <p class="why" id="why" hidden>I didn't take one card. I swapped all of them. You were only watching yours, so you never checked the others. People see what they're looking for. Half of negotiation is working out what that is.</p>
+<header class="hero">
+  <canvas class="scene" id="foot" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>Give me the hard part.</h1>
+    <p>I'm Arka. You say it "Aurko". I work in growth, PR and AI, in London.</p>
+    <div class="btns"><a class="btn white" href="#work">See the work</a><a class="btn glass" href="#talk">Contact me</a></div>
   </div>
-</section>
-</div>
+</header>
 
-<header class="band"><div class="wrap hero">
-  <h1>Humble with you. <em>Delusional with myself.</em></h1>
-  <p class="lede">I'll listen to everyone in the room. Then I'll go home and assume I can figure out anything. So far it's working.</p>
-  <p class="skills"><mark>Growth. PR. Advertising. Events. AI tools.</mark> Whatever the problem needs.</p>
-  <div class="ctas">
-    <a class="btn" href="#talk">Let's work together</a>
-    <a class="btn ghost" href="#work">See the receipts</a>
-    <a class="btn ghost" href="#newsletter">Read my newsletter</a>
-  </div>
-</div></header>
-
-<div class="ticker" aria-hidden="true"><div>
-  <span>50 doors knocked</span>&bull;<span>7 pilots signed</span>&bull;<span>Sales ramp cut to 6 weeks</span>&bull;<span>100% Marketing Engineering</span>&bull;<span>Front page byline</span>&bull;<span>Built my own learning agent</span>&bull;<span>Down 26 kg in 4 months</span>&bull;
-  <span>50 doors knocked</span>&bull;<span>7 pilots signed</span>&bull;<span>Sales ramp cut to 6 weeks</span>&bull;<span>100% Marketing Engineering</span>&bull;<span>Front page byline</span>&bull;<span>Built my own learning agent</span>&bull;<span>Down 26 kg in 4 months</span>&bull;
-</div></div>
-
-<section class="band" id="work"><div class="wrap">
-  <h2>The <em>receipts</em></h2>
-  <p class="sub">Jokes are cheap. Here's what I actually did, with the jokes on top.</p>
-
-  <article class="case">
-    <figure class="meme-pic"><img src="reduced.jpg" alt="Arka crouched by a reduced to clear shelf in a supermarket" loading="lazy"><span class="cap-top">Watches food get binned</span><span class="cap-bot">Starts a company</span></figure>
-    <div>
-      <span class="tag">Founder &middot; Buntii</span>
-      <div class="nobody">
-        <p class="who">Nobody:</p>
-        <p class="who">Me: <span class="act">walks into 50 London food shops uninvited, laptop open</span></p>
-        <small>Result: 7 pilots signed. From nothing. On foot.</small>
-      </div>
-      <div class="steps" style="margin-top:26px">
-        <p><i>Saw</i>Working part time at Sainsbury's, I watched food go in the bin every night.</p>
-        <p><i>Did</i>Built an AI back office for small food stores.</p>
-        <p><i>Learned</i>Square and the big till companies moved into inventory. I'm closing it and taking every lesson with me.</p>
-      </div>
-    </div>
-  </article>
-
-  <article class="case">
-    <div class="ev">
-      <div><b>Expectation</b>Hire engineers. Get a budget. Wait a quarter. Then fix sales training.</div>
-      <div><b>Reality</b>I built a training game in Claude myself. No engineers. No budget.</div>
-    </div>
-    <div>
-      <span class="tag">Sales enablement</span>
-      <h3>I turned sales training into a game.</h3>
-      <div class="steps">
-        <p><i>Problem</i>New sales hires took 7 to 12 weeks to ramp.</p>
-        <p class="win"><i>Got</i>Ramp time down to 6 weeks. Promoted to founder's associate within a month.</p>
-      </div>
-    </div>
-  </article>
-
-  <article class="case">
-    <div class="brain" aria-label="Galaxy brain meme with four levels">
-      <div><p>Call prep is "research the founder".</p><i aria-hidden="true">&#9679;</i></div>
-      <div><p>Call prep is "research the founder and the company".</p><i aria-hidden="true">&#9673;</i></div>
-      <div><p>Call prep is 14 steps nobody ever wrote down.</p><i aria-hidden="true">&#10040;</i></div>
-      <div><p>An agent that sources every number and remembers every call.</p><i aria-hidden="true">&#10039;</i></div>
-    </div>
-    <div>
-      <span class="tag">Certification &middot; Profound</span>
-      <h3>Marketing Engineering. Scored 100%.</h3>
-      <div class="steps">
-        <p><i>Did</i>Mapped every step of founder call prep, split the rules from the judgment calls, and designed the agent.</p>
-        <p class="win"><i>Got</i>Excellent on every criterion.</p>
-      </div>
-      <p class="stamp">100% &middot; Not a typo</p>
-    </div>
-  </article>
-  <p class="also">Also: country lead UK at 8X, an EF backed startup.</p>
+<section><div class="wrap">
+  <p class="say">I listen to everyone in the room. Then I go home and work it out. <span>If something's missing, I build it.</span></p>
 </div></section>
 
-<section class="band dark"><div class="wrap">
-  <h2>Want me on your team <em>or to collaborate?</em></h2>
-  <p class="sub">Here's what I bring. Grab them, throw them, stack them. They're stickers, they can take it.</p>
-  <div class="pile" id="pile" aria-label="Pile of draggable skill stickers"></div>
-  <p class="pile-note">Real list, in plain words: I'll go get your first customers by hand. I'll get you found in AI search (Profound certified: Marketing Engineering 100%, answer engine optimisation 87%). I'll make people care, with a degree in journalism and mass communication, specialised in PR, advertising and events. And I'll build whatever's missing instead of waiting on engineers.</p>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>More I've <em>worked on</em></h2>
-  <article class="case">
-    <figure class="deck"><img src="crisis.jpg" alt="Title slide reading Crisis negotiation: current strategies and issues in high risk conflict resolution, presented by Ignas Kamarauskas, Arka Naskar and Hidde Ceelen" loading="lazy"></figure>
-    <div>
-      <span class="tag">Team of 3 &middot; 2024</span>
-      <h3>How you talk someone down when lives are on the line.</h3>
-      <div class="steps">
-        <p><i>Topic</i>Crisis negotiation: current strategies and issues in high risk conflict resolution.</p>
-        <p><i>Did</i>Broke down the FBI's Behavioral Change Stairway Model: active listening, empathy, rapport, influence, then behavior change.</p>
-        <p class="win"><i>Then</i>Ran live role plays of family, workplace and suicide crises, so the room practised it instead of just hearing it.</p>
-      </div>
-      <p class="joke">Side effect: I now answer my landlord with "It sounds like you're feeling frustrated."</p>
-    </div>
-  </article>
-  <div class="more">
-    <div class="mini">
-      <span class="tag">Group project &middot; 2024</span>
-      <b>Influence: the science of persuasion</b>
-      <p>Cialdini's seven principles of persuasion, tested on two real campaigns: Pepsi's $20 million Refresh Project and Apple's product launches.</p>
-      <p class="joke">Only 3 coffee slots left with me this week. That's scarcity. See, it works.</p>
-    </div>
-    <div class="mini">
-      <span class="tag">Business idea &middot; 2024</span>
-      <b>UrbanScape</b>
-      <p>A modular furniture brand for small city flats I wanted to start. In 2024 I ran its market research through prompt engineering.</p>
-      <p class="joke">London flats are small. My plans are not.</p>
-    </div>
-    <div class="mini">
-      <figure><img src="blackberry.jpg" alt="Title slide reading Blackberry, Failure to adapt, Team 10" loading="lazy"></figure>
-      <span class="tag">Team of 4</span>
-      <b>Blackberry: failure to adapt</b>
-      <p>A case study on how a market leader lost by not changing fast enough.</p>
-      <p class="joke">Lesson noted. I adapt daily. Mostly to new AI tools.</p>
-    </div>
+<section id="work" style="padding-top:0"><div class="wrap">
+  <h2>Things I've done</h2>
+  <div class="bento">
+    <article class="tile t7">
+      <span class="kind">Buntii, my first company</span>
+      <h3>50 food shops, on foot. 7 said yes.</h3>
+      <div style="color:var(--moss)"><svg class="dots " viewBox="0 0 240 120" role="img" aria-label="50 dots, one for each shop. 7 are lit: those shops signed a pilot."><circle style="--i:0" cx="12" cy="12" r="8"/><circle style="--i:1" cx="36" cy="12" r="8"/><circle style="--i:2" cx="60" cy="12" r="8"/><circle style="--i:3" cx="84" cy="12" r="8"/><circle style="--i:4" cx="108" cy="12" r="8"/><circle style="--i:5" cx="132" cy="12" r="8"/><circle style="--i:6" cx="156" cy="12" r="8"/><circle class=off style="--i:7" cx="180" cy="12" r="8"/><circle class=off style="--i:8" cx="204" cy="12" r="8"/><circle class=off style="--i:9" cx="228" cy="12" r="8"/><circle class=off style="--i:10" cx="12" cy="36" r="8"/><circle class=off style="--i:11" cx="36" cy="36" r="8"/><circle class=off style="--i:12" cx="60" cy="36" r="8"/><circle class=off style="--i:13" cx="84" cy="36" r="8"/><circle class=off style="--i:14" cx="108" cy="36" r="8"/><circle class=off style="--i:15" cx="132" cy="36" r="8"/><circle class=off style="--i:16" cx="156" cy="36" r="8"/><circle class=off style="--i:17" cx="180" cy="36" r="8"/><circle class=off style="--i:18" cx="204" cy="36" r="8"/><circle class=off style="--i:19" cx="228" cy="36" r="8"/><circle class=off style="--i:20" cx="12" cy="60" r="8"/><circle class=off style="--i:21" cx="36" cy="60" r="8"/><circle class=off style="--i:22" cx="60" cy="60" r="8"/><circle class=off style="--i:23" cx="84" cy="60" r="8"/><circle class=off style="--i:24" cx="108" cy="60" r="8"/><circle class=off style="--i:25" cx="132" cy="60" r="8"/><circle class=off style="--i:26" cx="156" cy="60" r="8"/><circle class=off style="--i:27" cx="180" cy="60" r="8"/><circle class=off style="--i:28" cx="204" cy="60" r="8"/><circle class=off style="--i:29" cx="228" cy="60" r="8"/><circle class=off style="--i:30" cx="12" cy="84" r="8"/><circle class=off style="--i:31" cx="36" cy="84" r="8"/><circle class=off style="--i:32" cx="60" cy="84" r="8"/><circle class=off style="--i:33" cx="84" cy="84" r="8"/><circle class=off style="--i:34" cx="108" cy="84" r="8"/><circle class=off style="--i:35" cx="132" cy="84" r="8"/><circle class=off style="--i:36" cx="156" cy="84" r="8"/><circle class=off style="--i:37" cx="180" cy="84" r="8"/><circle class=off style="--i:38" cx="204" cy="84" r="8"/><circle class=off style="--i:39" cx="228" cy="84" r="8"/><circle class=off style="--i:40" cx="12" cy="108" r="8"/><circle class=off style="--i:41" cx="36" cy="108" r="8"/><circle class=off style="--i:42" cx="60" cy="108" r="8"/><circle class=off style="--i:43" cx="84" cy="108" r="8"/><circle class=off style="--i:44" cx="108" cy="108" r="8"/><circle class=off style="--i:45" cx="132" cy="108" r="8"/><circle class=off style="--i:46" cx="156" cy="108" r="8"/><circle class=off style="--i:47" cx="180" cy="108" r="8"/><circle class=off style="--i:48" cx="204" cy="108" r="8"/><circle class=off style="--i:49" cx="228" cy="108" r="8"/></svg></div>
+      <p class="end">I worked part time at Sainsbury's and watched food go in the bin every night. So I built an AI back office for small food shops and walked into them with my laptop open. Then the big till companies moved in, and I closed it.</p>
+    </article>
+    <figure class="tile t5 pic" style="margin:0"><img src="shelves.jpg" alt="Arka with a shopping basket in front of supermarket shelves" loading="lazy" style="object-position:50% 62%"></figure>
+    <article class="tile t5 violet">
+      <span class="kind">Sales training</span>
+      <h3>From 7 to 12 weeks, down to 6.</h3>
+      <svg class="dots" viewBox="0 0 300 92" role="img" aria-label="Before: 7 to 12 weeks. After: 6 weeks."><circle style="--i:0" cx="12.5" cy="24" r="8" opacity=".45"/><circle style="--i:1" cx="37.5" cy="24" r="8" opacity=".45"/><circle style="--i:2" cx="62.5" cy="24" r="8" opacity=".45"/><circle style="--i:3" cx="87.5" cy="24" r="8" opacity=".45"/><circle style="--i:4" cx="112.5" cy="24" r="8" opacity=".45"/><circle style="--i:5" cx="137.5" cy="24" r="8" opacity=".45"/><circle style="--i:6" cx="162.5" cy="24" r="8" opacity=".45"/><circle class=off style="--i:7" cx="187.5" cy="24" r="8" opacity=".45"/><circle class=off style="--i:8" cx="212.5" cy="24" r="8" opacity=".45"/><circle class=off style="--i:9" cx="237.5" cy="24" r="8" opacity=".45"/><circle class=off style="--i:10" cx="262.5" cy="24" r="8" opacity=".45"/><circle class=off style="--i:11" cx="287.5" cy="24" r="8" opacity=".45"/><circle style="--i:12" cx="12.5" cy="68" r="8"/><circle style="--i:13" cx="37.5" cy="68" r="8"/><circle style="--i:14" cx="62.5" cy="68" r="8"/><circle style="--i:15" cx="87.5" cy="68" r="8"/><circle style="--i:16" cx="112.5" cy="68" r="8"/><circle style="--i:17" cx="137.5" cy="68" r="8"/></svg>
+      <p class="end">That's how long new sales hires took to get going. I built them a training game with Claude, with no engineers and no budget. I was promoted within a month.</p>
+    </article>
+    <article class="tile t7 night">
+      <span class="kind">AI newsroom</span>
+      <h3>One AI edits my news. A second one checks it.</h3>
+      <div style="color:var(--lilac)"><svg class="dots " viewBox="0 0 480 120" role="img" aria-label="100 dots. One in five is lit: the stories the second AI had to add."><circle class=off style="--i:0" cx="12" cy="12" r="8"/><circle class=off style="--i:1" cx="36" cy="12" r="8"/><circle class=off style="--i:2" cx="60" cy="12" r="8"/><circle class=off style="--i:3" cx="84" cy="12" r="8"/><circle style="--i:4" cx="108" cy="12" r="8"/><circle class=off style="--i:5" cx="132" cy="12" r="8"/><circle class=off style="--i:6" cx="156" cy="12" r="8"/><circle class=off style="--i:7" cx="180" cy="12" r="8"/><circle class=off style="--i:8" cx="204" cy="12" r="8"/><circle style="--i:9" cx="228" cy="12" r="8"/><circle class=off style="--i:10" cx="252" cy="12" r="8"/><circle class=off style="--i:11" cx="276" cy="12" r="8"/><circle class=off style="--i:12" cx="300" cy="12" r="8"/><circle class=off style="--i:13" cx="324" cy="12" r="8"/><circle style="--i:14" cx="348" cy="12" r="8"/><circle class=off style="--i:15" cx="372" cy="12" r="8"/><circle class=off style="--i:16" cx="396" cy="12" r="8"/><circle class=off style="--i:17" cx="420" cy="12" r="8"/><circle class=off style="--i:18" cx="444" cy="12" r="8"/><circle style="--i:19" cx="468" cy="12" r="8"/><circle class=off style="--i:20" cx="12" cy="36" r="8"/><circle class=off style="--i:21" cx="36" cy="36" r="8"/><circle class=off style="--i:22" cx="60" cy="36" r="8"/><circle class=off style="--i:23" cx="84" cy="36" r="8"/><circle style="--i:24" cx="108" cy="36" r="8"/><circle class=off style="--i:25" cx="132" cy="36" r="8"/><circle class=off style="--i:26" cx="156" cy="36" r="8"/><circle class=off style="--i:27" cx="180" cy="36" r="8"/><circle class=off style="--i:28" cx="204" cy="36" r="8"/><circle style="--i:29" cx="228" cy="36" r="8"/><circle class=off style="--i:30" cx="252" cy="36" r="8"/><circle class=off style="--i:31" cx="276" cy="36" r="8"/><circle class=off style="--i:32" cx="300" cy="36" r="8"/><circle class=off style="--i:33" cx="324" cy="36" r="8"/><circle style="--i:34" cx="348" cy="36" r="8"/><circle class=off style="--i:35" cx="372" cy="36" r="8"/><circle class=off style="--i:36" cx="396" cy="36" r="8"/><circle class=off style="--i:37" cx="420" cy="36" r="8"/><circle class=off style="--i:38" cx="444" cy="36" r="8"/><circle style="--i:39" cx="468" cy="36" r="8"/><circle class=off style="--i:40" cx="12" cy="60" r="8"/><circle class=off style="--i:41" cx="36" cy="60" r="8"/><circle class=off style="--i:42" cx="60" cy="60" r="8"/><circle class=off style="--i:43" cx="84" cy="60" r="8"/><circle style="--i:44" cx="108" cy="60" r="8"/><circle class=off style="--i:45" cx="132" cy="60" r="8"/><circle class=off style="--i:46" cx="156" cy="60" r="8"/><circle class=off style="--i:47" cx="180" cy="60" r="8"/><circle class=off style="--i:48" cx="204" cy="60" r="8"/><circle style="--i:49" cx="228" cy="60" r="8"/><circle class=off style="--i:50" cx="252" cy="60" r="8"/><circle class=off style="--i:51" cx="276" cy="60" r="8"/><circle class=off style="--i:52" cx="300" cy="60" r="8"/><circle class=off style="--i:53" cx="324" cy="60" r="8"/><circle style="--i:54" cx="348" cy="60" r="8"/><circle class=off style="--i:55" cx="372" cy="60" r="8"/><circle class=off style="--i:56" cx="396" cy="60" r="8"/><circle class=off style="--i:57" cx="420" cy="60" r="8"/><circle class=off style="--i:58" cx="444" cy="60" r="8"/><circle style="--i:59" cx="468" cy="60" r="8"/><circle class=off style="--i:60" cx="12" cy="84" r="8"/><circle class=off style="--i:61" cx="36" cy="84" r="8"/><circle class=off style="--i:62" cx="60" cy="84" r="8"/><circle class=off style="--i:63" cx="84" cy="84" r="8"/><circle style="--i:64" cx="108" cy="84" r="8"/><circle class=off style="--i:65" cx="132" cy="84" r="8"/><circle class=off style="--i:66" cx="156" cy="84" r="8"/><circle class=off style="--i:67" cx="180" cy="84" r="8"/><circle class=off style="--i:68" cx="204" cy="84" r="8"/><circle style="--i:69" cx="228" cy="84" r="8"/><circle class=off style="--i:70" cx="252" cy="84" r="8"/><circle class=off style="--i:71" cx="276" cy="84" r="8"/><circle class=off style="--i:72" cx="300" cy="84" r="8"/><circle class=off style="--i:73" cx="324" cy="84" r="8"/><circle style="--i:74" cx="348" cy="84" r="8"/><circle class=off style="--i:75" cx="372" cy="84" r="8"/><circle class=off style="--i:76" cx="396" cy="84" r="8"/><circle class=off style="--i:77" cx="420" cy="84" r="8"/><circle class=off style="--i:78" cx="444" cy="84" r="8"/><circle style="--i:79" cx="468" cy="84" r="8"/><circle class=off style="--i:80" cx="12" cy="108" r="8"/><circle class=off style="--i:81" cx="36" cy="108" r="8"/><circle class=off style="--i:82" cx="60" cy="108" r="8"/><circle class=off style="--i:83" cx="84" cy="108" r="8"/><circle style="--i:84" cx="108" cy="108" r="8"/><circle class=off style="--i:85" cx="132" cy="108" r="8"/><circle class=off style="--i:86" cx="156" cy="108" r="8"/><circle class=off style="--i:87" cx="180" cy="108" r="8"/><circle class=off style="--i:88" cx="204" cy="108" r="8"/><circle style="--i:89" cx="228" cy="108" r="8"/><circle class=off style="--i:90" cx="252" cy="108" r="8"/><circle class=off style="--i:91" cx="276" cy="108" r="8"/><circle class=off style="--i:92" cx="300" cy="108" r="8"/><circle class=off style="--i:93" cx="324" cy="108" r="8"/><circle style="--i:94" cx="348" cy="108" r="8"/><circle class=off style="--i:95" cx="372" cy="108" r="8"/><circle class=off style="--i:96" cx="396" cy="108" r="8"/><circle class=off style="--i:97" cx="420" cy="108" r="8"/><circle class=off style="--i:98" cx="444" cy="108" r="8"/><circle style="--i:99" cx="468" cy="108" r="8"/></svg></div>
+      <p class="end">In 15 days the checker found 89 stories the editor didn't have. That's about one in five.</p>
+      <p><a href="https://arkanaskar.github.io/ai-orchestrator/" style="color:#fff">See how it works</a></p>
+    </article>
+    <article class="tile t12 moss">
+      <span class="kind">Marketing Engineering, Profound University</span>
+      <h3>I found 14 steps where everyone sees two. It scored 100%.</h3>
+      <svg class="dots " viewBox="0 0 336 24" role="img" aria-label="14 dots, one for each step"><circle style="--i:0" cx="12" cy="12" r="7"/><circle style="--i:1" cx="36" cy="12" r="7"/><circle style="--i:2" cx="60" cy="12" r="7"/><circle style="--i:3" cx="84" cy="12" r="7"/><circle style="--i:4" cx="108" cy="12" r="7"/><circle style="--i:5" cx="132" cy="12" r="7"/><circle style="--i:6" cx="156" cy="12" r="7"/><circle style="--i:7" cx="180" cy="12" r="7"/><circle style="--i:8" cx="204" cy="12" r="7"/><circle style="--i:9" cx="228" cy="12" r="7"/><circle style="--i:10" cx="252" cy="12" r="7"/><circle style="--i:11" cx="276" cy="12" r="7"/><circle style="--i:12" cx="300" cy="12" r="7"/><circle style="--i:13" cx="324" cy="12" r="7"/></svg>
+      <p>Preparing for a call with a founder sounds simple: look them up, write notes. I mapped what really happens, split the rules from the judgement, and planned the AI agent to do it.</p>
+    </article>
   </div>
+  <p class="soft" style="margin-top:22px">Also country lead, UK, at 8X, a startup backed by EF.</p>
 </div></section>
 
-<section class="band news" id="newsletter"><div class="wrap">
-  <h2>The <em>newsletter</em></h2>
-  <p class="sub">It's called Pronounced Aurko, because that's how you say my name. My week, the news, and memes I can't justify. Every Monday, in theory.</p>
+<section style="padding-top:0"><div class="wrap">
+  <h2>What I can do for you</h2>
+  <ul class="rows">
+    <li><b>Get your first customers</b><p class="soft">By hand, in person if that's what it takes.</p></li>
+    <li><b>Get you found in AI search</b><p class="soft">Certified by Profound: 100% in Marketing Engineering, 87% in answer engine optimisation.</p></li>
+    <li><b>Make people care</b><p class="soft">I have a degree in journalism and mass communication, specialised in PR, advertising and events.</p></li>
+    <li><b>Build what's missing</b><p class="soft">With AI, in plain words, without waiting for engineers. I don't code, but I'm learning.</p></li>
+  </ul>
+</div></section>
+
+<section class="news" id="newsletter"><div class="wrap">
+  <h2>Pronounced Aurko</h2>
+  <p class="lead">My newsletter. My week, the news that matters if you're starting something, and a few jokes.</p>
   <div class="stand">
     <a class="papers3d" id="papers" href="https://pronouncedaurko.substack.com/p/what-is-an-ai-orchestrator-i-am-one" target="_blank" rel="noopener"><canvas aria-hidden="true"></canvas><span>Flick one away. Tap to read.</span></a>
     <!-- newest first. To add an issue, copy one line and change it. The 3D paper makes itself. -->
@@ -410,92 +142,53 @@ html{scroll-padding-top:52px}
       <li><a href="https://pronouncedaurko.substack.com/p/gta-6-came-out-my-startup-went-out" target="_blank" rel="noopener"><i>01</i><span><b>gta 6 came out. my startup went out.</b><span class="d">Bond got cast, GTA 6 dropped, and I shut down my startup. Plus what five shopkeepers taught me and 4 memes I can't justify.</span><time datetime="2026-11-23">23 Nov 2026</time></span></a></li>
     </ol>
   </div>
-  <div class="ctas"><a class="btn" href="https://pronouncedaurko.substack.com/subscribe" target="_blank" rel="noopener">Get it by email</a><a class="btn ghost" href="https://pronouncedaurko.substack.com" target="_blank" rel="noopener">See it on Substack</a></div>
+  <div class="btns"><a class="btn white" href="https://pronouncedaurko.substack.com/subscribe" target="_blank" rel="noopener">Get it by email</a><a class="btn line" href="https://pronouncedaurko.substack.com" target="_blank" rel="noopener">See it on Substack</a></div>
 </div></section>
 
-<section class="band" id="writing"><div class="wrap">
-  <h2>I <em>write</em></h2>
-  <p class="sub">Stories I wrote for The Times of Bennett, my university paper. The Bengal fish piece ran as the front page lead. Did I peak at university? No. Warming up.</p>
-  <div class="papers">
-    <a class="paper" href="paper-front.jpg" target="_blank" rel="noopener">
-      <figure><img src="paper-front.jpg" alt="Front page of The Times of Bennett, 3 December 2021, with the lead story Pandemic spikes business, taste and price of fish in Bengal by Arka Naskar" loading="lazy"></figure>
-      <span class="tag">My story &middot; Front page lead &middot; Dec 2021</span>
-      <b>Pandemic spikes business, taste and price of fish in Bengal</b>
-    </a>
-    <a class="paper" href="paper-bose.jpg" target="_blank" rel="noopener">
-      <figure><img src="paper-bose.jpg" alt="Page 9 of The Times of Bennett, 28 January 2022, a photo feature called All things Bose by Arka Naskar" loading="lazy"></figure>
-      <span class="tag">My photo feature &middot; Jan 2022</span>
-      <b>All things Bose: inside Netaji's forgotten ancestral home</b>
-    </a>
+<section><div class="wrap">
+  <h2>I trained as a journalist</h2>
+  <p class="lead">Two stories I wrote for The Times of Bennett, my university paper.</p>
+  <div class="press">
+    <a href="paper-front.jpg" target="_blank" rel="noopener"><span><img src="paper-front.jpg" alt="Front page of The Times of Bennett, 3 December 2021, with the lead story Pandemic spikes business, taste and price of fish in Bengal by Arka Naskar" loading="lazy"></span>Pandemic spikes business, taste and price of fish in Bengal<small>Front page lead, December 2021</small></a>
+    <a href="paper-bose.jpg" target="_blank" rel="noopener"><span><img src="paper-bose.jpg" alt="Page 9 of The Times of Bennett, 28 January 2022, a photo feature called All things Bose by Arka Naskar" loading="lazy"></span>All things Bose: inside Netaji's forgotten ancestral home<small>Photo feature, January 2022</small></a>
   </div>
 </div></section>
 
-<section class="band"><div class="wrap">
-  <h2>Currently <em>loading</em></h2>
-  <p class="sub">I love learning. I built my own learning agent to keep me on track with everything I'm picking up.</p>
-  <div class="bars">
-    <div class="bar"><b>Marketing Engineering <span>Profound, 100%</span></b><div><i style="width:100%"></i></div></div>
-    <div class="bar"><b>Answer engine optimisation <span>Profound, 87%</span></b><div><i style="width:87%"></i></div></div>
-    <div class="bar inf"><b>AI agents <span>never finished, never will be</span></b><div><i></i></div></div>
-    <div class="bar inf"><b>Chinese <span>learned in Taiwan, still practising</span></b><div><i></i></div></div>
-    <div class="bar"><b>Fried rice intake <span>paused for 4 months</span></b><div><i style="width:3%"></i></div></div>
-    <div class="bar"><b>Weight lost <span>26 kg and counting</span></b><div><i style="width:100%;background:repeating-linear-gradient(45deg,#2f9e44 0 14px,#237a34 14px 28px)"></i></div></div>
-  </div>
-  <p style="margin-top:30px"><a class="btn" href="https://claude.ai/artifact/GdJKXg2GX7ruekiYpi4RXw" target="_blank" rel="noopener">See my learning agent</a></p>
+<section style="padding-top:0"><div class="wrap">
+  <h2>Projects from university</h2>
+  <ul class="rows">
+    <li><b>Crisis negotiation<small>Team of 3, 2024</small></b><p class="soft">How the FBI talks people down: listen, understand, earn trust, then ask for change. We ran live role plays so the room practised it.</p></li>
+    <li><b>The science of persuasion<small>Group project, 2024</small></b><p class="soft">Cialdini's seven principles, tested on Pepsi's $20 million Refresh Project and Apple's product launches.</p></li>
+    <li><b>BlackBerry: failure to adapt<small>Team of 4</small></b><p class="soft">How a market leader lost by not changing fast enough.</p></li>
+    <li><b>UrbanScape<small>Business idea, 2024</small></b><p class="soft">Modular furniture for small city flats. I used AI for the market research.</p></li>
+  </ul>
 </div></section>
 
-<section class="band dark"><div class="wrap">
-  <h2>Taiwan</h2>
-  <div class="tw">
-    <figure class="ntu"><img src="ntu.jpg" alt="Arka making peace signs in front of Building 2, College of Management, National Taiwan University" loading="lazy"></figure>
-    <div class="notes">
-      <figure><img src="notes.jpg" alt="Two Polaroids of Arka with his class and handwritten thank you notes from students" loading="lazy"></figure>
-      <p class="score">Kids who wrote me notes: <span>a whole class</span><br>Things that motivate me more: <span>0</span></p>
-      <p class="quote">I taught English to a class of kids while I was there. They wrote me these on my last day. Exchange at National Taiwan University. Learned Chinese.</p>
-    </div>
-  </div>
-  <div class="loves">
-    <h3>Things I love</h3>
-    <div class="love">
-      <figure><img src="lurou.jpg" alt="A bowl of lu rou fan, braised pork over rice" loading="lazy"></figure>
-      <b>Lu rou fan</b>
-      <p>Braised pork rice. A huge deal in Taiwan, and the meal I miss most.</p>
-    </div>
-    <div class="love">
-      <figure><img src="katsu.jpg" alt="A sizzling plate of katsu chicken with egg, rice and soup" loading="lazy"></figure>
-      <b>Katsu chicken</b>
-      <p>Sizzling plate, egg, rice, soup. No notes.</p>
-    </div>
-    <div class="love rice">
-      <div class="bowl" aria-hidden="true">&#127834;</div>
-      <b>Fried rice</b>
-      <p>I used to have it every single day. Then I stopped 4 months ago and lost 26 kg. Still my favourite. We're on a break.</p>
-    </div>
+<section style="padding-top:0"><div class="wrap">
+  <h2>When I'm not working</h2>
+  <div class="bento">
+    <figure class="tile t5 pic" style="margin:0;min-height:460px"><img src="ntu.jpg" alt="Arka in front of the College of Management at National Taiwan University" loading="lazy" style="object-position:50% 78%"><p>Exchange at National Taiwan University. I learned some Chinese there, and I'm still practising.</p></figure>
+    <figure class="tile t7 pic" style="margin:0"><img src="notes.jpg" alt="Two Polaroids of Arka with a class, and handwritten thank you notes from students" loading="lazy"><p>I taught English to a class of kids in Taiwan. They wrote me these on my last day.</p></figure>
+    <div class="tile t4 violet"><span class="num">26</span><p class="end">kilos lost in 4 months. I used to eat fried rice every single day. We're on a break.</p></div>
+    <div class="tile t4"><h3>Always learning</h3><p>I built my own AI agent to keep me on track.</p><p class="end"><a href="https://claude.ai/artifact/GdJKXg2GX7ruekiYpi4RXw" target="_blank" rel="noopener" style="color:var(--ink)">See my learning agent</a></p></div>
+    <div class="tile t4 moss"><h3>Master's at Queen Mary, London</h3><p class="end">After journalism and mass communication.</p></div>
   </div>
 </div></section>
 
-<section class="band"><div class="wrap">
-  <h2>London, now</h2>
-  <div class="life">
-    <figure><img src="cofounder.jpg" alt="Arka with two people at a founder event in a London cafe" loading="lazy"></figure>
-    <figure><img src="cafe.jpg" alt="Arka and a friend at a cafe for tech builders" loading="lazy"></figure>
+<footer class="close" id="talk">
+  <canvas class="scene" id="summit" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2>Humble with you. Delusional with myself.</h2>
+    <p>So far it's working. If you have a hard part, send it over.</p>
+    <div class="btns"><a class="btn white" href="mailto:narka9956@gmail.com?subject=The%20hard%20part">Email me</a><a class="btn glass" href="https://www.linkedin.com/in/arkanaskar/" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div class="foot"><span>Arka Naskar, London</span></div>
   </div>
-  <p class="cap">Meeting people who build. Degree in journalism and mass communication, specialised in PR, advertising and events. Master's at Queen Mary.</p>
-</div></section>
-
-<footer class="band dark end" id="talk"><div class="wrap">
-  <h2>Give me <em>the hard part.</em></h2>
-  <p>Humble enough to listen. Arrogant enough to think I'll figure it out. Want me on your team, or want to build something together? Let's talk.</p>
-  <div class="ctas">
-    <a class="btn" href="mailto:narka9956@gmail.com?subject=Saw%20your%20fried%20rice%20website">Email me</a>
-    <a class="btn ghost" href="https://www.linkedin.com/in/arkanaskar/" target="_blank" rel="noopener">LinkedIn</a>
-  </div>
-  <button class="wok" id="wok" type="button" aria-label="Toss the fried rice"><canvas id="bowl" aria-hidden="true"></canvas><span>Tap the bowl. Toss the rice.</span></button>
-  <p class="small">Arka Naskar. Pronounced "Aurko". Will work for fried rice.</p>
-</div></footer>
+</footer>
 
 <script type="module">
 import('./js/main.js').catch(() => document.documentElement.classList.add('no3d'));
+const o = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add('go'); o.unobserve(e.target); } }), { threshold: .35 });
+document.querySelectorAll('.tile').forEach(t => o.observe(t));
 </script>
 </body>
 </html>
