@@ -2,8 +2,8 @@
 import * as T from './three.module.min.js';
 export { T };
 
-export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const phone = Math.min(innerWidth, innerHeight) < 560;
+import { reduce, phone, play, near } from './run.js';
+export { reduce, phone, play, near };
 
 export function makeRenderer(canvas) {
   const r = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
@@ -45,23 +45,4 @@ export const lathe = (pts, seg = 64) => new T.LatheGeometry(pts.map(p => new T.V
 export function drawTex(w, h, fn) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; fn(c.getContext('2d'), w, h);
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t;
-}
-/* ---- run a scene only while it is on screen, and lower the resolution on slow devices ---- */
-export function play(canvas, renderer, tick) {
-  let raf = 0, last = 0, seen = false, slow = 0, n = 0;
-  const go = () => { if (!raf && seen && !document.hidden && !reduce) { last = performance.now(); raf = requestAnimationFrame(frame); } };
-  function frame(t) {
-    raf = 0;
-    const real = t - last; last = t;
-    if (real < 200) { slow += real; if (++n === 50) { if (slow / n > 27 && renderer.getPixelRatio() > .8) { renderer.setPixelRatio(renderer.getPixelRatio() * .75); } slow = n = 0; } }
-    tick(Math.min(.04, real / 1000));
-    if (seen && !document.hidden) raf = requestAnimationFrame(frame);
-  }
-  new IntersectionObserver(e => { seen = e[e.length - 1].isIntersecting; go(); }, { rootMargin: '80px' }).observe(canvas);
-  document.addEventListener('visibilitychange', go);
-}
-
-export function near(el, start) {
-  const o = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { o.disconnect(); start(); } }, { rootMargin: '700px' });
-  o.observe(el);
 }

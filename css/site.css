@@ -1,5 +1,5 @@
 /* Shared look for both pages. Grey ground, moss green and violet for what matters, dot-matrix numbers. */
-:root{color-scheme:light;--bg:#f2f2f5;--tile:#fff;--ink:#1d1d22;--soft:#62616c;--line:#dcdbe3;--violet:#5b4b8a;--lilac:#c3b8e2;--moss:#3f5a48;--night:#17161d}
+:root{color-scheme:light;--bg:#f4f1ee;--tile:#fff;--ink:#1d1d22;--soft:#62616c;--line:#e2dbd7;--violet:#5b4b8a;--lilac:#c3b8e2;--moss:#3f5a48;--night:#1c1622;--gold:#e9b264}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 "Inter Tight",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -49,6 +49,7 @@ section{padding-block:clamp(56px,8vw,112px)}
 .dots{display:block;width:100%;height:auto;margin-block:8px}
 .dots circle{fill:currentColor}
 .dots .off{opacity:.18}
+.night .dots circle:not(.off),.moss .dots circle:not(.off),.violet .dots circle:not(.off){fill:var(--gold)}
 .go .dots circle{animation:pop .7s cubic-bezier(.3,1.7,.5,1) backwards;animation-delay:calc(var(--i)*14ms);transform-box:fill-box;transform-origin:center}
 @keyframes pop{from{transform:scale(0)}}
 @media(max-width:900px){.tile,.t5,.t7,.t8{grid-column:span 12}.t3,.t4{grid-column:span 6}}

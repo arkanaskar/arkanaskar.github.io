@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arka Naskar</title>
-<meta name="claude:search" content="Personal website of Arka Naskar in London. A calm winter landscape with a lake that ripples when touched, then work, results, a newsletter and contact details. Grey, green and violet. Also: portfolio, about page.">
+<meta name="claude:search" content="Personal website of Arka Naskar in London. A misty river delta at golden dawn, with a honey badger on the bank and water that ripples when touched, then work, results, a newsletter and contact details. Grey, green and violet. Also: portfolio, about page.">
 <meta name="description" content="Arka Naskar (say it Aurko), London. I get first customers by hand, get companies found and build what's missing with AI.">
 <link rel="canonical" href="https://arkanaskar.github.io/">
 <meta property="og:title" content="Arka Naskar">
@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://arkanaskar.github.io/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A small tortoise on a snowy shore, facing a mountain across a still lake">
+<meta property="og:image:alt" content="A honey badger on a mudbank at golden dawn, in a misty mangrove delta">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://arkanaskar.github.io/og.jpg">
 <meta name="theme-color" content="#1c1a29">
@@ -22,11 +22,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Doto:wght@900&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
 <style>
-.hero{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1100px;padding:0;background:#544d6e url(foot.jpg) 62% 50%/cover;color:#fff;overflow:hidden}
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;max-height:1100px;padding:0;background:#8d7f80 url(dawn.jpg) 70% 60%/cover;color:#fff;overflow:hidden}
 .scene{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s;touch-action:pan-y}
 .scene.on{opacity:1}
 .no3d .scene{display:none}
-.hero::after,.close::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 75% at 0 12%,rgba(28,26,41,.72),rgba(28,26,41,.38) 45%,transparent 75%);pointer-events:none}
+.hero::after,.close::after{content:"";position:absolute;inset:0;background:radial-gradient(95% 78% at 0 18%,rgba(44,28,54,.66),rgba(52,32,58,.34) 45%,transparent 76%);pointer-events:none}
 .hero .wrap,.close .wrap{z-index:1}
 .hero .wrap{position:relative;pointer-events:none;padding-top:clamp(92px,13vh,140px)}
 .hero a{pointer-events:auto}
@@ -58,7 +58,7 @@
 .press img{width:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .press a:hover img{transform:scale(1.03)}
 .press small{display:block;font-size:15px;color:var(--soft);font-weight:400;margin-top:4px}
-.close{position:relative;min-height:100vh;min-height:100svh;background:#7d7596 url(summit.jpg) 60% 50%/cover;color:#fff;overflow:hidden;display:flex;flex-direction:column;padding:0}
+.close{position:relative;min-height:100vh;min-height:100svh;background:#8f7d8a url(tiger.jpg) 66% 60%/cover;color:#fff;overflow:hidden;display:flex;flex-direction:column;padding:0}
 .close .wrap{position:relative;width:100%;pointer-events:none;padding-top:clamp(84px,13vh,140px);flex:1;display:flex;flex-direction:column}
 .close a{pointer-events:auto}
 .close h2{font-size:clamp(46px,7vw,96px)}
@@ -66,13 +66,14 @@
 .close .foot{margin-top:auto;padding-block:20px;color:#fff}
 .close .foot span{background:rgba(23,22,29,.62);padding:7px 16px;border-radius:99px}
 @media(max-width:820px){.stand{grid-template-columns:minmax(0,1fr)}.papers3d{height:480px}.press{grid-template-columns:minmax(0,1fr)}}
+@media(max-aspect-ratio:4/5){.hero p,.close p{max-width:23ch;color:#fff}.hero::after,.close::after{background:radial-gradient(112% 62% at 0 20%,rgba(44,28,54,.72),rgba(52,32,58,.46) 50%,transparent 80%)}.hero{background-image:url(dawn-tall.jpg);background-position:50% 60%}.close{background-image:url(tiger-tall.jpg);background-position:50% 60%}}
 </style>
 </head>
 <body>
 <nav class="nav" aria-label="Main"><a href="https://arkanaskar.github.io/" aria-current="page">Arka Naskar</a><a class="wide" href="#work">Work</a><a class="wide" href="#newsletter">Newsletter</a><a href="https://arkanaskar.github.io/ai-orchestrator/">AI orchestrator</a><a href="#talk">Contact</a></nav>
 
 <header class="hero">
-  <canvas class="scene" id="foot" aria-hidden="true"></canvas>
+  <canvas class="scene" id="dawn" aria-hidden="true"></canvas>
   <div class="wrap">
     <h1>Give me the hard part.</h1>
     <p>I'm Arka. You say it "Aurko". I work in growth, PR and AI, in London.</p>
@@ -176,12 +177,12 @@
 </div></section>
 
 <footer class="close" id="talk">
-  <canvas class="scene" id="summit" aria-hidden="true"></canvas>
+  <canvas class="scene" id="tiger" aria-hidden="true"></canvas>
   <div class="wrap">
     <h2>Humble with you. Delusional with myself.</h2>
     <p>So far it's working. If you have a hard part, send it over.</p>
     <div class="btns"><a class="btn white" href="mailto:narka9956@gmail.com?subject=The%20hard%20part">Email me</a><a class="btn glass" href="https://www.linkedin.com/in/arkanaskar/" target="_blank" rel="noopener">LinkedIn</a></div>
-    <div class="foot"><span>Arka Naskar, London</span></div>
+    <div class="foot"><span>Arka Naskar, London</span><span>I'm the one on the right.</span></div>
   </div>
 </footer>
 
